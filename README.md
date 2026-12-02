@@ -346,4 +346,4 @@ Build-time checks do not replace a Foundry runtime check. Test the module in a c
 
 ## License
 
-This project is distributed under the MIT License. Package metadata uses `license: "SEE LICENSE IN LICENSE"`. Full license terms and third-party notices are included in [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This project is distributed under the MIT License. Package metadata uses `license: "SEE LICENSE IN LICENSE"`. Full license terms and third-party notices are included in [LICENSE](LICENSE).
