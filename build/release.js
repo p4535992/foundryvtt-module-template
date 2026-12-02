@@ -206,7 +206,7 @@ export function prepareRelease({
   try {
     runNodeScript("build/build.js", ["--out-root", stage, "--mode", "production"]);
     if ((manifest.packs ?? []).length) {
-      runNodeScript("utils/packs.js", ["pack", "--out-root", stage]);
+      runNodeScript("build/packs.js", ["pack", "--out-root", stage]);
     }
     const result = packageExistingDirectory({
       moduleDirectory: path.join(stage, manifest.id),

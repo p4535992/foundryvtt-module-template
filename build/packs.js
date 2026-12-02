@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "../build/config.js";
+import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
 import { prepareModuleDirectory } from "./clean.js";
 
 export function getPackJobs({ projectRoot = PROJECT_ROOT, outRoot = "dist", pack } = {}) {
@@ -88,7 +88,7 @@ async function main() {
     },
   });
   if (positionals.length > 1)
-    throw new Error("Usage: node utils/packs.js pack|unpack [--pack name] [--out-root path] [--force]");
+    throw new Error("Usage: node build/packs.js pack|unpack [--pack name] [--out-root path] [--force]");
   await runPacks({
     action: positionals[0] ?? "pack",
     outRoot: values["out-root"],

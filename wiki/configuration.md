@@ -76,11 +76,11 @@ semicolon, and line-length rules.
 
 ## ESLint environment boundaries
 
-| Scope                                                     | Available globals                                                  |
-| --------------------------------------------------------- | ------------------------------------------------------------------ |
-| `src/**/*.js` and `src/**/*.mjs`                          | Browser globals plus the small readonly Foundry list               |
-| `build/`, `utils/`, `tests/`, and root `*.config.*` files | Node globals                                                       |
-| `.cjs` files                                              | CommonJS source type; Node globals are scoped to tooling locations |
+| Scope                                           | Available globals                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `src/**/*.js` and `src/**/*.mjs`                | Browser globals plus the small readonly Foundry list               |
+| `build/`, `tests/`, and root `*.config.*` files | Node globals                                                       |
+| `.cjs` files                                    | CommonJS source type; Node globals are scoped to tooling locations |
 
 The readonly Foundry list is `Hooks`, `game`, `ui`, `foundry`, `CONFIG`, `CONST`,
 `canvas`, and `Handlebars`. `BUILD_MODE` is a readonly compile-time value supplied
@@ -141,7 +141,7 @@ ignored.
 
 `.gitattributes` normalizes text to LF and treats binary media as binary. SVGs stay
 text files. Release contents are controlled by the packaging machinery in
-`build/`; developer commands live in `utils/`. The project does not use
+`build/`, alongside the developer commands. The project does not use
 `export-ignore` to remove its README or other
 required package files. The
 [official D&D 5e `.editorconfig`](https://github.com/foundryvtt/dnd5e/blob/6.1.x/.editorconfig)

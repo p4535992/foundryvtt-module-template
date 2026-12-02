@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { parseArgs } from "node:util";
-import { getFoundryDataDirectory, isMain, readFoundryConfig, reportError } from "../build/config.js";
+import { getFoundryDataDirectory, isMain, readFoundryConfig, reportError } from "./config.js";
 
 export function createFoundryLaunch(config, version = config.defaultVersion ?? "14") {
   const profile = config.versions?.[version];

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { PROJECT_ROOT, isMain } from "../build/config.js";
+import { PROJECT_ROOT, isMain } from "./config.js";
 
 const UPSTREAM_REPOSITORY = "p4535992/foundryvtt-module-template";
 const ALLOWED_FILES = new Set([
@@ -11,10 +11,18 @@ const ALLOWED_FILES = new Set([
   "README.md",
   "THIRD_PARTY_NOTICES.md",
   "build/build.js",
+  "build/check-dist.js",
+  "build/check-source.js",
+  "build/clean.js",
   "build/config.js",
+  "build/foundry.js",
   "build/identity.js",
+  "build/link.js",
+  "build/packs.js",
   "build/publish-release.js",
   "build/release.js",
+  "build/rename.js",
+  "build/verify-package.js",
   "foundryconfig.example.json",
   "package-lock.json",
   "package.json",
@@ -35,12 +43,6 @@ const ALLOWED_FILES = new Set([
   "src/scripts/socket/socketlib-proxy.js",
   "src/scripts/wrappers.js",
   "src/templates/module-settings.hbs",
-  "utils/check-source.js",
-  "utils/clean.js",
-  "utils/foundry.js",
-  "utils/link.js",
-  "utils/packs.js",
-  "utils/rename.js",
   "vite.config.js",
   "wiki/development.md",
   "wiki/socketlib-migration.md",

@@ -3,15 +3,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { EventEmitter } from "node:events";
-import { cleanModuleDirectory, prepareModuleDirectory } from "../utils/clean.js";
+import { cleanModuleDirectory, prepareModuleDirectory } from "../build/clean.js";
 import { createResourcesPlugin, runBuild, syncStaticResources, watchStaticResources } from "../build/build.js";
 import { PROJECT_ROOT, getModuleDirectory, readManifest } from "../build/config.js";
 import { validateProjectIdentity } from "../build/identity.js";
-import { checkSource } from "../utils/check-source.js";
-import { linkModule } from "../utils/link.js";
-import { createFoundryLaunch, startFoundry } from "../utils/foundry.js";
-import { getPackJobs, runPacks } from "../utils/packs.js";
-import { renameModule } from "../utils/rename.js";
+import { checkSource } from "../build/check-source.js";
+import { checkDistribution } from "../build/check-dist.js";
+import { linkModule } from "../build/link.js";
+import { createFoundryLaunch, startFoundry } from "../build/foundry.js";
+import { getPackJobs, runPacks } from "../build/packs.js";
+import { renameModule } from "../build/rename.js";
 
 async function write(file, content) {
   await fs.mkdir(path.dirname(file), { recursive: true });
@@ -87,7 +88,7 @@ async function fixture(t) {
   );
   await write(path.join(root, "README.md"), "# Old Module\nOld description\nhttps://github.com/example/old-module\n");
   await write(path.join(root, "wiki/runtime.md"), "# Old Module runtime\n\nUse old-module.\n");
-  await write(path.join(root, "utils/example-helper.js"), 'export const moduleId = "old-module";\n');
+  await write(path.join(root, "build/example-helper.js"), 'export const moduleId = "old-module";\n');
   await write(
     path.join(root, "CHANGELOG.md"),
     "# Changelog\n\n## [0.1.0] - 2026-11-19\n\n- Added Old Module (`old-module`).\n\n[0.1.0]: https://github.com/example/old-module/releases/tag/v0.1.0\n",
@@ -165,7 +166,7 @@ test("resource mirroring preserves Vite-generated assets in their separate names
     await fs.readFile(path.join(root, "wiki/runtime.md"), "utf8"),
   );
   assert.equal(await exists(path.join(root, "dist/old-module/docs")), false);
-  assert.equal(await exists(path.join(root, "dist/old-module/utils")), false);
+  assert.equal(await exists(path.join(root, "dist/old-module/build")), false);
 });
 
 async function waitUntil(check) {
@@ -226,7 +227,7 @@ test("renaming updates only identity files and generated lock metadata with safe
     "README.md",
     "CHANGELOG.md",
     "wiki/runtime.md",
-    "utils/example-helper.js",
+    "build/example-helper.js",
     "upstream.json",
   ];
   const before = new Map(
@@ -505,4 +506,33 @@ test("single-pack selection leaves other packs alone and rejects unknown names",
   assert.throws(() => getPackJobs({ projectRoot: root, pack: "unknown" }), /Unknown declared pack/);
   await assert.rejects(runPacks({ projectRoot: root, pack: "unknown", cli }), /Unknown declared pack/);
   assert.equal(calls.length, 1);
+});
+
+test("distribution checks compile declared source packs without using or replacing live databases", async (t) => {
+  const root = await fixture(t);
+  const manifest = readManifest(root);
+  manifest.compatibility = { minimum: "14" };
+  await write(path.join(root, "LICENSE"), "Test license");
+  await write(path.join(root, "THIRD_PARTY_NOTICES.md"), "Test notices");
+  manifest.packs = [{ name: "scenes", label: "Scenes", type: "Scene", path: "packs/scenes" }];
+  await write(path.join(root, "src/module.json"), JSON.stringify(manifest));
+  const source = path.join(root, "packs-src/scenes");
+  const sceneId = "DemoScene0000001";
+  await write(
+    path.join(source, "scene.json"),
+    JSON.stringify({ _id: sceneId, _key: `!scenes!${sceneId}`, name: "Hall" }),
+  );
+  await runBuild({ projectRoot: root });
+
+  const live = path.join(getModuleDirectory("dist", root), "packs/scenes");
+  assert.equal((await checkDistribution({ projectRoot: root })).manifest.id, manifest.id);
+  assert.equal(await exists(live), false);
+
+  const sentinel = path.join(live, "live-only.test.js");
+  await write(sentinel, "Live compendium data");
+  assert.equal((await checkDistribution({ projectRoot: root })).manifest.id, manifest.id);
+  await fs.rm(source, { recursive: true });
+  await assert.rejects(checkDistribution({ projectRoot: root }), /Missing pack input directory/);
+  assert.deepEqual(await fs.readdir(live), ["live-only.test.js"]);
+  assert.equal(await fs.readFile(sentinel, "utf8"), "Live compendium data");
 });

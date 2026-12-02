@@ -153,7 +153,7 @@ function assertRuntimePath(name) {
   }
 }
 
-export function collectModuleFiles(directory) {
+export function collectModuleFiles(directory, { packsDirectory } = {}) {
   const root = path.resolve(directory);
   const files = new Map();
   function walk(current, prefix = "") {
@@ -161,6 +161,7 @@ export function collectModuleFiles(directory) {
     if (info.isSymbolicLink()) throw new Error("Release input cannot contain symbolic links: " + current);
     if (!info.isDirectory()) throw new Error("Module directory is not a directory: " + current);
     for (const entry of fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (packsDirectory && !prefix && entry.name === "packs") continue;
       const relative = prefix ? prefix + "/" + entry.name : entry.name;
       const absolute = path.join(current, entry.name);
       const stat = fs.lstatSync(absolute);
@@ -175,6 +176,7 @@ export function collectModuleFiles(directory) {
     }
   }
   walk(root);
+  if (packsDirectory) walk(packsDirectory, "packs");
   return files;
 }
 

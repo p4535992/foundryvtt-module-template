@@ -1,6 +1,6 @@
 # Documentation
 
-All project guides live in this wiki/ directory alongside the src/ and utils/ directories in the repository.
+All project guides live in this wiki/ directory alongside the src/ and build/ directories in the repository.
 
 | Guide                             | What it covers                                                                             |
 | --------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -10,7 +10,7 @@ All project guides live in this wiki/ directory alongside the src/ and utils/ di
 | [Releasing](releasing.md)         | Changelog preparation, exact-tag artifacts, release descriptions, and installation         |
 | [Upstream](upstream.md)           | Checking for changes in the template used to create your module                            |
 
-Start with the [project README](../README.md) for setup and the command overview. The [utility reference](../utils/README.md) documents developer commands implemented in utils/.
+Start with the [project README](../README.md) for setup and the command overview. The [build tools reference](https://github.com/p4535992/foundryvtt-module-template/blob/main/build/README.md) documents the npm commands for development and release packaging.
 
 See [verification](verification.md) for automated release checks and Foundry runtime validation requirements.
 

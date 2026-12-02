@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "../build/config.js";
+import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
 
 async function statIfPresent(file) {
   try {

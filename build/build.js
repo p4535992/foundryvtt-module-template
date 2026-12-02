@@ -4,7 +4,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
 import { renderLanguageSource, validateProjectIdentity } from "./identity.js";
-import { cleanModuleDirectory, prepareModuleDirectory } from "../utils/clean.js";
+import { cleanModuleDirectory, prepareModuleDirectory } from "./clean.js";
 
 export const STATIC_DIRECTORIES = ["lang", "templates", "assets"];
 const BUILD_MODES = new Set(["development", "stage", "production"]);

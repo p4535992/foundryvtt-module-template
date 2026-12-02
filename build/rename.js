@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { parseArgs } from "node:util";
-import { PROJECT_ROOT, isMain, reportError } from "../build/config.js";
-import { parseReleaseTag, releaseUrls } from "../build/verify-package.js";
+import { PROJECT_ROOT, isMain, reportError } from "./config.js";
+import { parseReleaseTag, releaseUrls } from "./verify-package.js";
 
 function repositoryUrl(value) {
   if (typeof value !== "string" || !value.trim()) throw new Error("--repository must not be empty.");

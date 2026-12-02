@@ -48,7 +48,7 @@ export default [
     languageOptions: { globals: { ...globals.browser, ...foundryGlobals } },
   },
   {
-    files: ["build/**/*.{js,mjs,cjs}", "utils/**/*.{js,mjs,cjs}", "tests/**/*.{js,mjs,cjs}", "*.config.{js,mjs,cjs}"],
+    files: ["build/**/*.{js,mjs,cjs}", "tests/**/*.{js,mjs,cjs}", "*.config.{js,mjs,cjs}"],
     languageOptions: { globals: globals.node },
   },
   {

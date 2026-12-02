@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { PROJECT_ROOT, isMain, reportError } from "../build/config.js";
-import { renderLanguageSource, validateProjectIdentity } from "../build/identity.js";
+import { PROJECT_ROOT, isMain, reportError } from "./config.js";
+import { renderLanguageSource, validateProjectIdentity } from "./identity.js";
 
 async function collectFiles(directory) {
   const files = [];

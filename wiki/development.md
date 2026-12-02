@@ -4,19 +4,18 @@ Vite builds the JavaScript runtime into the ES module that Foundry loads. Node.j
 
 ## Project layout
 
-| Source                   | Purpose                                            | Built location                                    |
-| ------------------------ | -------------------------------------------------- | ------------------------------------------------- |
-| `src/module.json`        | Module identity, compatibility, and resource paths | `dist/<module-id>/module.json`                    |
-| `src/module.js`          | Runtime entry point                                | `dist/<module-id>/module.js`                      |
-| `src/scripts/`           | Hooks, settings, API, UI, and integrations         | Bundled into the entry or generated chunks        |
-| `src/styles/module.scss` | Module styles                                      | `dist/<module-id>/styles/module.css`              |
-| `src/lang/`              | Translation JSON                                   | `dist/<module-id>/lang/`                          |
-| `src/templates/`         | Handlebars templates                               | `dist/<module-id>/templates/`                     |
-| `src/assets/`            | Images and other static assets                     | `dist/<module-id>/assets/`                        |
-| `packs-src/<pack-name>/` | Optional compendium source JSON                    | Compiled separately into the manifest's pack path |
-| `build/`                 | Build, identity, and release machinery             | Excluded from the module                          |
-| `utils/`                 | Developer commands                                 | Excluded from the module                          |
-| `wiki/`                  | Development and runtime documentation              | `dist/<module-id>/wiki/`                          |
+| Source                   | Purpose                                                  | Built location                                    |
+| ------------------------ | -------------------------------------------------------- | ------------------------------------------------- |
+| `src/module.json`        | Module identity, compatibility, and resource paths       | `dist/<module-id>/module.json`                    |
+| `src/module.js`          | Runtime entry point                                      | `dist/<module-id>/module.js`                      |
+| `src/scripts/`           | Hooks, settings, API, UI, and integrations               | Bundled into the entry or generated chunks        |
+| `src/styles/module.scss` | Module styles                                            | `dist/<module-id>/styles/module.css`              |
+| `src/lang/`              | Translation JSON                                         | `dist/<module-id>/lang/`                          |
+| `src/templates/`         | Handlebars templates                                     | `dist/<module-id>/templates/`                     |
+| `src/assets/`            | Images and other static assets                           | `dist/<module-id>/assets/`                        |
+| `packs-src/<pack-name>/` | Optional compendium source JSON                          | Compiled separately into the manifest's pack path |
+| `build/`                 | Development commands, Vite builds, and release packaging | Excluded from the module                          |
+| `wiki/`                  | Development and runtime documentation                    | `dist/<module-id>/wiki/`                          |
 
 The build copies static resources explicitly. It transforms the `__MODULE_ID__` language root structurally and shares that transformation with watch mode and the hot proxy; it does not perform text replacement inside translation values. Vite injects the validated module id as Sass `$module-id`. It does not expose the whole `src` directory as a public directory, and it does not copy JavaScript sources or pack source JSON into the distribution. README, CHANGELOG, and license notices are included.
 
@@ -123,7 +122,7 @@ This produces `.local-build/<module-id>`. Existing sibling directories are not c
 
 ## Optional compendium packs
 
-The starter has no required packs. For each pack, add a manifest definition using a unique name and a path such as `packs/example`. Store its editable source JSON under `packs-src/example`.
+The starter has no required packs. For each pack, add a manifest definition using a unique name and a path such as `packs/example`. Store its editable source JSON under `packs-src/example`. Use the JSON format produced by `unpack` and preserve the CLI’s `_key` fields and the Foundry document IDs.
 
 ```sh
 npm run pack
@@ -146,14 +145,10 @@ Use `--pack example` to select one declared pack by name; omitting it processes 
 ## Verification
 
 ```sh
-npm test
-npm run lint
-npm run format:check
-npm run build
-npm run verify:package
+npm run check
 ```
 
-The Node tests can run without installing the build dependencies. They exercise rename behavior with binary assets, cleanup ownership, symlink safety, resource watching, argument handling, and pack path/overwrite checks. Runtime tests verify module behavior using controlled Foundry substitutes. They do not replace a real Foundry smoke test.
+Install the locked dependencies with `npm ci` before running the checks. When packs are declared, `npm run check` compiles them from `packs-src/` in a temporary directory and verifies them together with the production build. Use `npm run verify:package` to validate the actual contents of an already built and packed installation. They exercise rename behavior with binary assets, cleanup ownership, symlink safety, resource watching, argument handling, and pack path/overwrite checks. Runtime tests verify module behavior using controlled Foundry substitutes. They do not replace a real Foundry smoke test.
 
 After dependencies are installed, verify that both development and production builds contain every manifest resource. In Foundry 14, open the settings application, change the client debug setting, reload, and repeat as a player. Verify the API and socket paths, caller policies, per-user results, and runtime manifest serialization described in the runtime guide. Check that repeated open/close cycles do not add duplicate listeners. For hot mode, test a CSS change and a JavaScript change separately. If adding packs, perform a real CLI pack/unpack round trip with stable document ids before releasing content.
 

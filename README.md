@@ -29,7 +29,7 @@ The template targets Foundry v14. Set `compatibility.verified` only after testin
 
 ## Requirements
 
-- Node.js 24, at least 24.14.1. `.nvmrc` selects the Node 24 line.
+- Node.js 24. The template tools require 24.14.1 or later. To launch the Foundry 14.371 Node distribution, use 24.22.3 or later on the Node 24 line selected by `.nvmrc`.
 - npm and the committed `package-lock.json` for reproducible installs.
 - A separately installed, licensed Foundry VTT v14 for runtime development and smoke testing.
 
@@ -105,8 +105,7 @@ src/
     lib/
       libwrapper-shim.js      Attributed optional fallback
 
-build/                        Build, identity validation, and release machinery
-utils/                        Node-only developer utilities
+build/                        Node.js development, build, and release scripts
 tests/                        Built-in Node test runner suites
 wiki/                         Configuration, development, runtime, and release guides
 .github/workflows/            Checks and explicit publication workflows
@@ -117,7 +116,7 @@ upstream.json                 Template file hashes and workflow action pins
 vite.config.js                JavaScript Vite configuration
 ```
 
-`src/` contains the authored runtime and resources. `build/` and `utils/` run in Node and are excluded from the installed module. The package declares `main: "module.js"`; Foundry loads the generated entry listed in `src/module.json.esmodules`.
+`src/` contains the authored runtime and resources. The [build tools](build/README.md) run in Node.js and are excluded from the installed module. The package declares `main: "module.js"`; Foundry loads the generated entry listed in `src/module.json.esmodules`.
 
 ### Where new functionality belongs
 

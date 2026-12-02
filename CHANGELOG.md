@@ -11,6 +11,8 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ### Changed
 
+- Fixed package checks on clean checkouts with declared compendiums by compiling the source packs in temporary storage.
+- Moved development commands into `build/` alongside the build and release scripts. Existing npm commands keep their names.
 - Grouped the native socket service, registered handlers, and compatibility adapter under `src/scripts/socket/`. Add new remote operations in `handlers.js`.
 
 ## [14.1.0] - 2026-11-20

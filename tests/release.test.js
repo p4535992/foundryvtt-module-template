@@ -24,7 +24,7 @@ import {
   verifyModuleFiles,
   verifyPackage,
 } from "../build/verify-package.js";
-import { compareUpstream, readUpstreamBaseline } from "../utils/upstream.js";
+import { compareUpstream, readUpstreamBaseline } from "../build/upstream.js";
 
 const REPOSITORY = "example-owner/example-module";
 const TAG = "1.2.3";
@@ -272,7 +272,7 @@ test("development files and source maps cannot leak into release archives", (t) 
     "styles/module.scss",
     ".env",
     "build/release.js",
-    "utils/packs.js",
+    "build/packs.js",
   ]) {
     const changed = new Map(files);
     changed.set(name, Buffer.from("unexpected"));

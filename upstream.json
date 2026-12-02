@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "cbd3784b3e3cb140efde0f5d1f6513b10c716356"
+      "gitBlobSha": "a2d3ca2c2c365abdcb028d5a425a595756d80558"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -26,15 +26,39 @@
     },
     {
       "path": "build/build.js",
-      "gitBlobSha": "ebcb8e594d83da97700eab71916988f1227f0a61"
+      "gitBlobSha": "b6524c14f516a42d96fe01f6f6b3bae9efe75fb8"
+    },
+    {
+      "path": "build/check-dist.js",
+      "gitBlobSha": "b184185dfc370538a0a80e7b0f4da970e3d92a9b"
+    },
+    {
+      "path": "build/check-source.js",
+      "gitBlobSha": "e746e124bf8bbb8d7add394aad10d22f1039b362"
+    },
+    {
+      "path": "build/clean.js",
+      "gitBlobSha": "875999542a2be8e098d8ba6dd2514851f1a68573"
     },
     {
       "path": "build/config.js",
       "gitBlobSha": "69f0bd85704299d0c214094c82d721b5c605e450"
     },
     {
+      "path": "build/foundry.js",
+      "gitBlobSha": "4c8cac3cea62480595a7c34019759adff43712c7"
+    },
+    {
       "path": "build/identity.js",
       "gitBlobSha": "005c36336ee11c08de9e47aa8d3e33d0e444cdc1"
+    },
+    {
+      "path": "build/link.js",
+      "gitBlobSha": "6ee061ffae22f1704e6fd27cced4592583926fff"
+    },
+    {
+      "path": "build/packs.js",
+      "gitBlobSha": "c4ee3931568fd58aa5d8337eb6232290b85d7a29"
     },
     {
       "path": "build/publish-release.js",
@@ -42,7 +66,15 @@
     },
     {
       "path": "build/release.js",
-      "gitBlobSha": "4837c7291877a8ce4e32925b2b6c7459d1b643e1"
+      "gitBlobSha": "36fd281c62319aab648461534717450f4e2a17a2"
+    },
+    {
+      "path": "build/rename.js",
+      "gitBlobSha": "f6a9ccdba42814d255d7d53e79807be9e10951dd"
+    },
+    {
+      "path": "build/verify-package.js",
+      "gitBlobSha": "b34833fda77e8213db188d29fcba314c9d57715e"
     },
     {
       "path": "foundryconfig.example.json",
@@ -54,7 +86,7 @@
     },
     {
       "path": "package.json",
-      "gitBlobSha": "991d8470bf8e4e99cd1215186c97026a2ce21278"
+      "gitBlobSha": "830936ded92c2c7aeabd07787066ccdedfcc9023"
     },
     {
       "path": "src/module.js",
@@ -125,36 +157,12 @@
       "gitBlobSha": "b0b33d4aea4ea782cef0ce016b596097cf41666a"
     },
     {
-      "path": "utils/check-source.js",
-      "gitBlobSha": "df1818fcf31d4d9486a063a8466ae711fe506e2e"
-    },
-    {
-      "path": "utils/clean.js",
-      "gitBlobSha": "1e7676fdd64ba64d96bec6cb3686d102bae56ffd"
-    },
-    {
-      "path": "utils/foundry.js",
-      "gitBlobSha": "d8e9ae68e0e6828f4436c265943cb1522e98bde7"
-    },
-    {
-      "path": "utils/link.js",
-      "gitBlobSha": "6e62b9b0e7daa4edb4dab84e9039b6b4ad62e8dd"
-    },
-    {
-      "path": "utils/packs.js",
-      "gitBlobSha": "d0b7488b777b7efecababe6391b2d10ddb2a41a9"
-    },
-    {
-      "path": "utils/rename.js",
-      "gitBlobSha": "cf0f2ab4528385da51a9a47be60159c8e3529e35"
-    },
-    {
       "path": "vite.config.js",
       "gitBlobSha": "f5699e70bdea0e55239b77c6f170642100d107ce"
     },
     {
       "path": "wiki/development.md",
-      "gitBlobSha": "96de8e84271a5fc6ddb4c732b26771efa3c15821"
+      "gitBlobSha": "965a78059fcca59030a62725f2e0df7684521154"
     },
     {
       "path": "wiki/socketlib-migration.md",
@@ -215,7 +223,7 @@
       ]
     },
     {
-      "localPaths": ["build/identity.js", "utils/rename.js"],
+      "localPaths": ["build/identity.js", "build/rename.js"],
       "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
     },
     {
