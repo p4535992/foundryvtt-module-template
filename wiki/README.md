@@ -8,7 +8,7 @@ All project guides live in this wiki/ directory alongside the src/ and utils/ di
 | [Development](development.md)     | Source and output layout, development builds, linking, the local launcher, and compendiums |
 | [Runtime](runtime.md)             | Lifecycle, settings, public API, optional wrappers, and Foundry smoke tests                |
 | [Releasing](releasing.md)         | Changelog preparation, exact-tag artifacts, release descriptions, and installation         |
-| [Upstream](upstream.md)           | Reviewed DFreds sources, deliberate differences, and explicit upstream comparisons         |
+| [Upstream](upstream.md)           | Checking for changes in the template used to create your module                            |
 
 Start with the [project README](../README.md) for setup and the command overview. The [utility reference](../utils/README.md) documents developer commands implemented in utils/.
 

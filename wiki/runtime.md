@@ -170,11 +170,9 @@ The adapter selects `globalThis.libWrapper` when available. Its attributed fallb
 
 A successful fallback registration logs a warning once and schedules a localized GM notification after Foundry is ready. An unchanged starter has no fallback registration to warn about. Preserve the Rui Pinheiro attribution and the full notices in the distribution.
 
-## Development and provenance
+## Development reloads
 
 CSS can update through Vite hot replacement. Runtime JavaScript, templates, translations, manifest, and asset changes use full-page reloads so registration and readiness restart coherently. There is no custom runtime HMR protocol or automatic rerender of other modules.
-
-The small entry point, lifecycle organization, settings/logger conventions, and limited libWrapper fallback are adapted from [DFreds Module Template TS](https://github.com/DFreds/dfreds-module-template-ts). Literal identity validation, structural translation generation, the settings application, `ModuleApi`, native `ModuleSocket`, opt-in `SocketlibProxy`, authorization policies, and guarded runtime alias are local design choices. [upstream.json](../upstream.json) records the mapping without treating these additions as upstream code.
 
 ## Runtime smoke test
 

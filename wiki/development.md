@@ -1,6 +1,6 @@
 # Development
 
-This template keeps the useful development workflow from DFreds' module template while using JavaScript for both runtime code and build tools. Foundry loads the generated ES module; Node runs the local tooling.
+Vite builds the JavaScript runtime into the ES module that Foundry loads. Node.js runs the development tools.
 
 ## Project layout
 
@@ -93,7 +93,7 @@ Repository metadata changes only when `--repository` is supplied. The command pr
 npm run watch
 ```
 
-Vite rebuilds JavaScript and styles. A resource watcher also synchronizes new, changed, and deleted files in `src/lang`, `src/templates`, and `src/assets`, together with `src/module.json`. Reload Foundry after changes. This includes static-file updates that the upstream template's ordinary watch command does not copy automatically.
+Vite rebuilds JavaScript and styles. A resource watcher also synchronizes new, changed, and deleted files in `src/lang`, `src/templates`, and `src/assets`, together with `src/module.json`. Reload Foundry after changes.
 
 If you change the module id, stop the watcher, rebuild, and create the new link before restarting. A running watcher refuses to write a new identity into the old module directory.
 
@@ -107,7 +107,7 @@ npm run hot
 
 Open the Vite URL, normally `http://127.0.0.1:30001`, instead of the direct Foundry URL. Requests outside this module are proxied to Foundry, including its socket connection.
 
-Styles update in place. Runtime JavaScript, manifest, translation, template, and asset changes reload the page. This intentionally uses a simpler lifecycle than DFreds' custom language/template hot events: full reloads recreate hooks and application state consistently. The dev proxy serves a virtual module entry and stylesheet response, so it does not create dummy files in the repository root.
+Styles update in place. Runtime JavaScript, manifest, translation, template, and asset changes reload the page. A full reload recreates the hooks and application state. The dev proxy serves a virtual module entry and stylesheet response, so it does not create dummy files in the repository root.
 
 ### Output ownership and custom destinations
 

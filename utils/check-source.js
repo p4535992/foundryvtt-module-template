@@ -103,7 +103,7 @@ export async function checkSource({ projectRoot = PROJECT_ROOT } = {}) {
   }
   for (const dependency of Object.keys({ ...pkg.dependencies, ...pkg.devDependencies })) {
     requireCondition(
-      !/^(?:typescript|tsx|typescript-eslint|@typescript-eslint\/|@types\/|@dfreds\/foundry-types|@league-of-foundry-developers\/foundry-vtt-types|vite-plugin-checker)/.test(
+      !/^(?:typescript|tsx|typescript-eslint|@typescript-eslint\/|@types\/|@[^/]+\/foundry-types$|@league-of-foundry-developers\/foundry-vtt-types|vite-plugin-checker)/.test(
         dependency,
       ),
       `Remove the TypeScript-only direct dependency: ${dependency}`,

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 // Copyright © 2021 fvtt-lib-wrapper Rui Pinheiro
-// Adapted from the shim distributed by DFreds/dfreds-module-template-ts.
 // Local changes: JavaScript, lazy selection, explicit validation, no eager dialog,
 // and globalThis-only target resolution instead of eval.
 

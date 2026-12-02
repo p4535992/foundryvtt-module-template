@@ -35,7 +35,7 @@
 
 ## Maintenance
 
-- Use the upstream mapping and recorded file hashes to review DFreds changes deliberately.
+- Keep the file hashes in upstream.json aligned with the reviewed template revision.
 - Preserve local architectural decisions when adapting upstream behavior.
 - Keep dependencies locked and workflow actions pinned to reviewed revisions.
 - Use the repository Prettier configuration and keep EditorConfig consistent with its indentation rules.

@@ -409,7 +409,7 @@ test("manual upstream comparison requests only the explicit source-file allowlis
   assert.ok(results.every((item) => item.status === "unchanged"));
   assert.ok(
     calls.every((item) =>
-      item.url.startsWith("https://api.github.com/repos/DFreds/dfreds-module-template-ts/contents/"),
+      item.url.startsWith("https://api.github.com/repos/p4535992/foundryvtt-module-template/contents/"),
     ),
   );
   assert.ok(calls.every((item) => item.options.redirect === "error"));

@@ -11,8 +11,6 @@ A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules
 
 The current module and package version is **14.1.0**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and the remaining Foundry runtime validation.
 
-This JavaScript template adapts features from [DFreds Module Template TS](https://github.com/DFreds/dfreds-module-template-ts) to a single `src/` tree.
-
 ## What is included
 
 - JavaScript ES modules with Vite builds, watch mode, and a development proxy.
@@ -114,7 +112,7 @@ wiki/                         Configuration, development, runtime, and release g
 .github/RELEASE_TEMPLATE.md    English release installation section
 CHANGELOG.md                  Unreleased work and dated version history
 foundryconfig.example.json    Portable local configuration example
-upstream.json                 Reviewed upstream files and adaptation decisions
+upstream.json                 Template file hashes and workflow action pins
 vite.config.js                JavaScript Vite configuration
 ```
 
@@ -307,13 +305,9 @@ For manual installation, download `module.zip` and extract it into `Data/modules
 
 See [releasing](wiki/releasing.md) for the workflows, immutable source selection, tag creation, validation gates, release notes, and draft recovery.
 
-## Upstream maintenance
+## Tracking template updates
 
-Upstream checks support maintenance of the template while preserving its JavaScript source, `src/` layout, optional integrations, and release format.
-
-Run `npm run upstream:check` when you want to review upstream changes. The command compares a fixed list of source files with their recorded hashes. It reports differences without applying them. Review the behavior, adapt the relevant change, run the project checks, and update the baseline deliberately.
-
-The mapping in [wiki/upstream.md](wiki/upstream.md) distinguishes preserved features, adaptations, and local additions. Dependency updates follow the same process: review the package change, update the lockfile, and verify the build and runtime behavior.
+In a module created from this template, run `npm run upstream:check` to see which files have changed on [the JavaScript template’s main branch](https://github.com/p4535992/foundryvtt-module-template). The command compares template files with the hashes in `upstream.json`. Review the changes you want to bring into your module. See the [maintenance guide](wiki/upstream.md).
 
 ## Verification
 

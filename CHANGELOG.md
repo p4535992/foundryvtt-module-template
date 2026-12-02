@@ -52,11 +52,11 @@ Notable changes to this template are recorded here. Entries are curated by maint
 - Versioned project documentation in wiki/ and reusable developer commands in utils/.
 - Optional selection of a declared compendium with the pack and unpack commands.
 - Dependency-free archive verification and tests for package contents, manifest URLs, checksums, source leakage, and release descriptions.
-- Explicit, read-only upstream comparison for the reviewed DFreds template files, with recorded provenance and preserved license notices.
+- Explicit, read-only upstream comparison for reviewed template files, with recorded provenance and preserved license notices.
 
 ### Changed
 
-- Adapted the TypeScript-oriented upstream structure into JavaScript modules and Node.js helpers.
+- Organized the runtime into JavaScript modules and the development tools into Node.js helpers.
 - Reimplemented the requested Pin Cushion package layout with an independent ZIP builder and release verifier.
 - Migrated the legacy lint configuration into ESLint flat configuration, separating browser and Node environments and keeping runtime source linted.
 - Set the initial module and package version to 14.0.0 and updated supported tooling pins using current official D&D 5e project references.

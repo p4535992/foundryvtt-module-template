@@ -83,7 +83,7 @@ async function fixture(t) {
   );
   await write(
     path.join(root, "upstream.json"),
-    JSON.stringify({ repository: "DFreds/dfreds-module-template-ts", note: "old-module" }),
+    JSON.stringify({ repository: "example-owner/example-template", note: "old-module" }),
   );
   await write(path.join(root, "README.md"), "# Old Module\nOld description\nhttps://github.com/example/old-module\n");
   await write(path.join(root, "wiki/runtime.md"), "# Old Module runtime\n\nUse old-module.\n");

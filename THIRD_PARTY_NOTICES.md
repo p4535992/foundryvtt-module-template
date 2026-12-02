@@ -1,16 +1,12 @@
 # Third-party notices
 
-## DFreds Module Template TS
+## MIT license
 
-This project adapts selected ideas and implementation patterns from [DFreds Module Template TS](https://github.com/DFreds/dfreds-module-template-ts), by Derek Fredrickson.
-
-The upstream project is distributed under the MIT License, copyright (c) 2025 Derek Fredrickson. Its complete notice is retained in [LICENSE](LICENSE), which is included in every release package.
-
-The local adaptation uses JavaScript, a unified source directory, an independent packaging implementation, and a documented manual process for comparing upstream source files. See [wiki/upstream.md](wiki/upstream.md).
+The full MIT license and copyright notice are included in [LICENSE](LICENSE) and distributed with the module.
 
 ## libWrapper compatibility shim
 
-The compatibility shim in src/scripts/lib/libwrapper-shim.js is adapted from the upstream template's static/lib/shim.ts.
+The following notice applies to `src/scripts/lib/libwrapper-shim.js`.
 
 SPDX-License-Identifier: MIT
 
