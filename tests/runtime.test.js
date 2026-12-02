@@ -1,3 +1,8 @@
+/**
+ * Exercise settings, hooks and client readiness.
+ * @module
+ */
+
 import { HandlebarsHelpers } from "../src/scripts/handlebars-helpers.js";
 import assert from "node:assert/strict";
 import test from "node:test";

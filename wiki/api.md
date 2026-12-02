@@ -9,6 +9,17 @@ console.log(api.getStatus());
 await api.openSettings();
 ```
 
+## Editor support
+
+From a checkout, run `npm ci` and `npm run types`. A JavaScript macro source at the checkout root can use the generated public interface through a JSDoc import.
+
+```js
+/** @param {typeof import("./.generated/types/src/scripts/api.js").moduleApi} api */
+export async function inspectModule(api) {
+    return (await api.whenReady).getStatus();
+}
+```
+
 ## Readiness and status
 
 - `id`, `title`, and `version` identify the running module.

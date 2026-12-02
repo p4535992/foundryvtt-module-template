@@ -1,3 +1,8 @@
+/**
+ * Exercise builds, resource watching, local linking and pack tools.
+ * @module
+ */
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -15,15 +20,28 @@ import { createFoundryLaunch, startFoundry } from "../build/foundry.js";
 import { getPackJobs, runPacks } from "../build/packs.js";
 import { renameModule } from "../build/rename.js";
 
+/**
+ * Create a fixture file and any missing parent directories.
+ * @param {string} file
+ * @param {string | Uint8Array} content
+ */
 async function write(file, content) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, content);
 }
 
+/**
+ * Check whether a fixture path exists.
+ * @param {string} file
+ */
 async function exists(file) {
   return Boolean(await fs.stat(file).catch(() => null));
 }
 
+/**
+ * Create the isolated state shared by this suite.
+ * @param {import("node:test").TestContext} t
+ */
 async function fixture(t) {
   const temporaryRoot = path.join(PROJECT_ROOT, ".test-tmp");
   await fs.mkdir(temporaryRoot, { recursive: true });
@@ -36,6 +54,8 @@ async function fixture(t) {
     version: "0.1.0",
     packs: [],
     url: "https://github.com/example/old-module",
+    readme: "https://github.com/example/old-module/blob/main/README.md",
+    license: "https://github.com/example/old-module/blob/main/LICENSE",
     esmodules: ["module.js"],
     styles: ["styles/module.css"],
     languages: [{ lang: "en", name: "English", path: "lang/en.json" }],
@@ -170,6 +190,10 @@ test("resource mirroring preserves Vite-generated assets in their separate names
   assert.equal(await exists(path.join(root, "dist/old-module/build")), false);
 });
 
+/**
+ * Wait for an observable asynchronous condition.
+ * @param {() => boolean | Promise<boolean>} check
+ */
 async function waitUntil(check) {
   const deadline = Date.now() + 4000;
   while (!(await check())) {
@@ -256,6 +280,8 @@ test("renaming updates only identity files and generated lock metadata with safe
   assert.equal(manifest.description, description);
   assert.equal(manifest.version, "2.3.4-rc.1");
   assert.equal(manifest.url, "https://github.com/another-owner/new-repository");
+  assert.equal(manifest.readme, "https://github.com/another-owner/new-repository/blob/main/README.md");
+  assert.equal(manifest.license, "https://github.com/another-owner/new-repository/blob/main/LICENSE");
   assert.equal(
     manifest.download,
     "https://github.com/another-owner/new-repository/releases/download/2.3.4-rc.1/module.zip",
@@ -420,6 +446,10 @@ test("a watcher configured for the old identity refuses to emit after the projec
   assert.equal(await exists(path.join(root, "dist/new-module")), false);
 });
 
+/**
+ * Prepare a temporary module and Foundry data directory.
+ * @param {import("node:test").TestContext} t
+ */
 async function linkFixture(t) {
   const root = await fixture(t);
   const output = await prepareModuleDirectory({ projectRoot: root });

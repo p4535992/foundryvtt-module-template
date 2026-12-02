@@ -73,6 +73,12 @@ The command targets exactly `src/module.json`, `package.json`, and `src/scripts/
 
 Repository metadata changes only when `--repository` is supplied. The command preserves documentation, changelog history, upstream provenance, language source, styles, binary assets, pack data, and unrelated code. Language namespaces and CSS scoping follow the identity through the build. Review the three authored files and generated lock metadata, rebuild, and create the link for the new id. A release also needs its own manually curated changelog entry.
 
+## Manifest defaults
+
+The example module targets Foundry generation 14. `minimum`, `verified` and `maximum` are all `"14"`. The maximum prevents installation or activation on a later generation. When deriving a module, set verified compatibility according to your own runtime tests and review the upper limit on each Foundry upgrade.
+
+Keep `esmodules` pointed at the bundled entry point. Empty `scripts`, `packs`, `packFolders` and `media` arrays provide places to add resources. `persistentStorage` is false until a module needs a persistent package storage directory. The manifest includes repository, README, license, bug tracker and changelog URLs.
+
 ## Build modes
 
 | Command         | Behavior                                                                                    |
@@ -141,6 +147,16 @@ npm run pack -- --force
 These are separate operations for different directions of work; run the one that corresponds to the content you want to preserve. For a newly created pack, make its initial content in Foundry, close the world, and unpack it to create the source JSON.
 
 Use `--pack example` to select one declared pack by name; omitting it processes all declared packs. Both commands accept `--out-root` to target a different module build. Pack sources remain outside `src` and are excluded from the installed module.
+
+## Types and API documentation
+
+| Command               | Output                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run types`       | Generate TypeScript declarations in `.generated/types/`.                                                                 |
+| `npm run types:check` | Generate declarations and compile a strict consumer against them, including calls that should be rejected.               |
+| `npm run docs`        | Generate the searchable TypeDoc reference at `.generated/reference/index.html`. Documentation warnings fail the command. |
+
+Document JavaScript APIs with typed JSDoc. Use `@import` for type-only dependencies. Declaration generation uses `allowJs`, `declaration` and `emitDeclarationOnly`. TypeScript validates the emitted declarations and the example consumer in a separate strict pass. Vite produces the installable JavaScript. Generated types and HTML stay outside the distribution. After changing a public method, update its documentation and the example in `tests/types/`.
 
 ## Verification
 

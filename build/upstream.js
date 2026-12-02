@@ -1,3 +1,10 @@
+/**
+ * Compare reviewed upstream file hashes.
+ * @module
+ */
+
+/** @import { Baseline } from "./types.js" */
+
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -20,8 +27,11 @@ const ALLOWED_FILES = new Set([
   "build/publish-release.js",
   "build/release.js",
   "build/rename.js",
+  "build/types.js",
   "build/verify-package.js",
   "foundryconfig.example.json",
+  "jsconfig.json",
+  "jsconfig.validation.json",
   "package-lock.json",
   "package.json",
   "src/module.js",
@@ -40,14 +50,22 @@ const ALLOWED_FILES = new Set([
   "src/scripts/socket/handlers.js",
   "src/scripts/socket/module-socket.js",
   "src/scripts/socket/socketlib-proxy.js",
+  "src/scripts/types.js",
   "src/scripts/wrappers.js",
   "src/templates/module-settings.hbs",
+  "tests/types/consumer.js",
+  "typedoc.json",
   "vite.config.js",
   "wiki/api.md",
   "wiki/development.md",
   "wiki/socketlib-migration.md",
 ]);
 
+/**
+ * Validate the tracked comparison paths and their Git object IDs.
+ * @param {string} [filename]
+ * @returns {Baseline}
+ */
 export function readUpstreamBaseline(filename = path.join(PROJECT_ROOT, "upstream.json")) {
   const baseline = JSON.parse(fs.readFileSync(filename, "utf8"));
   if (
@@ -70,6 +88,11 @@ export function readUpstreamBaseline(filename = path.join(PROJECT_ROOT, "upstrea
   return baseline;
 }
 
+/**
+ * Compare the reviewed source list against one repository.
+ * @param {{baseline?: Baseline, fetchImplementation?: typeof fetch}} [options]
+ * @returns {Promise<{path: string, status: "unchanged" | "changed" | "removed", previous: string, current?: string, url?: string}[]>}
+ */
 export async function compareUpstream({ baseline = readUpstreamBaseline(), fetchImplementation = fetch } = {}) {
   const token = process.env.GITHUB_TOKEN;
   const headers = {
@@ -110,6 +133,9 @@ export async function compareUpstream({ baseline = readUpstreamBaseline(), fetch
   return results;
 }
 
+/**
+ * Run the command with its parsed CLI options.
+ */
 async function main() {
   const { values } = parseArgs({
     options: {

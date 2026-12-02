@@ -37,7 +37,7 @@ This template supports [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) 
 
 A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules. It combines a small Foundry lifecycle, a settings application, native Foundry 14 remote queries, optional libWrapper integration, development tools, and reproducible release packaging.
 
-The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and the remaining Foundry runtime validation.
+The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and two-client runtime results on Foundry 14.371.
 
 ## What is included
 
@@ -213,6 +213,8 @@ Features that need the full libWrapper API should declare it as a dependency. Th
 The bundled fallback and the optional full library have separate licenses. See [License](#license).
 
 ## Development commands
+
+Generate declarations from the annotated JavaScript sources with `npm run types`. Run `npm run types:check` to compile an example consumer and `npm run docs` to generate the searchable HTML API reference. Both checks run in `npm run check`. See [the development guide](wiki/development.md#types-and-api-documentation).
 
 | Command                                                           | Purpose                                                                 |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |

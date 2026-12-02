@@ -1,5 +1,6 @@
 # Generated files and local configuration.
 node_modules/
+.generated/
 package-lock.json
 dist/
 artifacts/

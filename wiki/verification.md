@@ -36,11 +36,11 @@ The launcher selected the configured Node entry point and user data directory. F
 
 ## Foundry runtime validation
 
-A licensed Foundry VTT instance is not part of this repository. The automated checks do not establish that the module has been exercised in an actual Foundry world, with multiple clients, or through a live Foundry development proxy. In particular, controlled test substitutes do not verify core query delivery/caller context, QUERY_USER enforcement in a live world, timeout behavior, or the module.socket property shape on an actual Foundry build.
+On 2026-12-02, the production build loaded in a licensed Foundry 14.371 world running D&D5e 6.1.2 with separate GM and player browser sessions. Both clients reached API readiness. The loaded manifest reported `minimum`, `verified` and `maximum` as `"14"`.
 
-The manifest targets Foundry generation 14 and leaves compatibility.verified unset. Set that field only after testing a specific Foundry build. Follow the [runtime smoke tests](runtime.md) and [development guide](development.md) when validating a derived module. Confirm the public API, the active socket alias, and that module.toObject(true).socket and module.toJSON().socket retain the manifest boolean after alias installation. Record both GM and player outcomes, including a rejected unauthorized query and a disconnected target. When using `.compat`, also complete its [runtime validation checklist](socketlib-migration.md#runtime-validation); no live Foundry result is claimed for the proxy.
+The player opened and closed the settings window, received the correct module status from the GM through the native socket and the positional adapter, and received successful results from both connected users in a native broadcast. The service rejected a GM-only action from the player and a query to an unknown user ID. The runtime socket alias matched the API service and both manifest serializers preserved the true socket flag. No uncaught browser errors were observed during these checks.
 
-An offline check with the official 14.371 client `Module` class also registered the API, installed and restored the runtime socket alias, and confirmed that both `toObject(true).socket` and `toJSON().socket` stayed boolean throughout. World startup and multiplayer query delivery require separate tests with connected clients.
+Repeat the [runtime smoke tests](runtime.md) and [adapter checks](socketlib-migration.md#runtime-validation) after changing the template in a derived module. The runtime result above covers the named scenarios on build 14.371.
 
 ## Maintaining the verification record
 

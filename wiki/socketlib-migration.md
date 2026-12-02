@@ -128,7 +128,7 @@ The extension `unregister(name)` removes only a registration still owned by that
 
 ## Runtime validation
 
-The repository has controlled tests for this adapter, but no real Foundry multiplayer result is claimed. Before relying on it in a derived module:
+The [verification record](verification.md#foundry-runtime-validation) describes the two-client checks performed on Foundry 14.371. Before relying on it in a derived module:
 
 1. Use a supported Foundry 14 build with GM and player clients. Confirm readiness and that both public `.compat` paths return the same active proxy.
 2. Exercise the built-in `getStatus` and a feature handler by name and callback reference. Confirm results, void results, and canonical caller identity on self and remote targets.
@@ -136,7 +136,7 @@ The repository has controlled tests for this adapter, but no real Foundry multip
 4. Start broadcasts with a delayed handler, including the current client. Confirm the returned promise completes before that handler and that recipient failures reach the reporter without unhandled rejections.
 5. Check disconnected recipients, timeouts, recipient-array preservation, and cleanup after registration replacement. Confirm that the unchanged native multi-user API still returns per-user settled outcomes.
 
-Record the exact build, roles, and outcomes in [verification](verification.md). Leave `compatibility.verified` unset until the module has actually passed its runtime checks.
+Record the exact build, roles, and outcomes in [verification](verification.md). Set `compatibility.verified` for a derived module after its own runtime checks pass.
 
 ## Contract references
 
