@@ -8,7 +8,6 @@ const ALLOWED_FILES = new Set([
   ".github/workflows/release.yml",
   "LICENSE",
   "README.md",
-  "THIRD_PARTY_NOTICES.md",
   "build/build.js",
   "build/check-dist.js",
   "build/check-source.js",
@@ -44,6 +43,7 @@ const ALLOWED_FILES = new Set([
   "src/scripts/wrappers.js",
   "src/templates/module-settings.hbs",
   "vite.config.js",
+  "wiki/api.md",
   "wiki/development.md",
   "wiki/socketlib-migration.md",
 ]);

@@ -157,6 +157,8 @@ Keep system-specific assumptions and third-party integrations in dedicated files
 
 ## Lifecycle and public API
 
+See the [module API reference](wiki/api.md) for public methods, readiness, and examples for macros and integrations. Keep that page up to date when your module exposes new functionality.
+
 The public API is **`game.modules.get(MODULE_ID).api`**. In module source, import `MODULE_ID` from `src/scripts/constants.js`; in the browser console, use the id from your manifest.
 
 `ModuleApi` exposes `id`, `title`, `version`, `ready`, `status`, `error`, `whenReady`, `open()`, `openSettings()`, `getStatus()`, and the canonical `socket` service. Both opening methods display the settings application.
@@ -208,7 +210,7 @@ The integration is available for features that need to wrap a method. The starte
 
 Features that need the full libWrapper API should declare it as a dependency. The included fallback supports basic wrapping and does not provide the full API or conflict management. Preserve the wrapped function's return value and its `this` binding.
 
-The fallback retains its original MIT attribution. [Third-party notices](THIRD_PARTY_NOTICES.md) describe the adapted sources and licensing.
+The bundled fallback and the optional full library have separate licenses. See [License](#license).
 
 ## Development commands
 
@@ -266,7 +268,6 @@ dist/
     assets/
     wiki/
     LICENSE
-    THIRD_PARTY_NOTICES.md
     README.md
     CHANGELOG.md
 ```
@@ -346,4 +347,15 @@ Build-time checks do not replace a Foundry runtime check. Test the module in a c
 
 ## License
 
-This project is distributed under the MIT License. Package metadata uses `license: "SEE LICENSE IN LICENSE"`. Full license terms and third-party notices are included in [LICENSE](LICENSE).
+- **Module template** — MIT License. Copyright (c) 2025 Derek Fredrickson. See the [project license](LICENSE).
+- **Bundled libWrapper shim** — MIT License. Copyright © 2021 fvtt-lib-wrapper Rui Pinheiro. The template adapts the compatibility shim in `src/scripts/lib/libwrapper-shim.js`. See the [upstream shim license](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/shim/LICENSE).
+- **Optional libWrapper module** — the separately installed library uses the GNU Lesser General Public License, version 3. See the [libWrapper project](https://github.com/ruipin/fvtt-lib-wrapper) and its [license](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/LICENSE).
+- **Foundry Virtual Tabletop** — the platform has its own [End User License Agreement](https://foundryvtt.com/article/license/), including the Limited License for Package Development.
+
+### MIT terms for the template and bundled shim
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -4,6 +4,14 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+### Added
+
+- Added a [public API reference](wiki/api.md) for macros and module integrations.
+
+### Fixed
+
+- Release packages now use the license notices in the README and the distributed project license.
+
 ## [14.1.1] - 2026-12-02
 
 ### Added

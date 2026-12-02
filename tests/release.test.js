@@ -56,7 +56,7 @@ function fixture(t, version = TAG) {
     "README.md": "# Example Module\n",
     "CHANGELOG.md": `# Changelog\n\n## [Unreleased]\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the example module.\n\n## [1.2.2] - 2026-10-01\n\n### Fixed\n\n- Repair a previous version.\n`,
     LICENSE: "MIT License\n",
-    "THIRD_PARTY_NOTICES.md": "# Third-party notices\n",
+    "wiki/api.md": "# Module API\n",
     "wiki/runtime.md": "# Runtime\n",
   };
   for (const [filename, content] of Object.entries(files)) {
@@ -155,6 +155,7 @@ test("packaging emits an id directory, exact-release URLs, identical manifests, 
   assert.equal(result.manifest.download, "https://github.com/" + REPOSITORY + "/releases/download/1.2.3/module.zip");
   assert.ok([...entries.keys()].every((name) => name.startsWith("example-module/")));
   assert.ok(entries.get("example-module/module.json").equals(external));
+  assert.equal(entries.get("example-module/wiki/api.md").toString("utf8"), "# Module API\n");
   assert.equal(entries.has("module.json"), false);
   assert.equal(entries.has("example-module/package.json"), false);
   assert.ok(fs.readFileSync(path.join(input.moduleDirectory, "module.json")).equals(original));

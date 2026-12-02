@@ -114,4 +114,4 @@ The archive includes the module id directory, runtime JavaScript, compiled style
 
 The independent ZIP32 implementation uses Node.js and requires no system zip executable. It supports fewer than 65,535 file entries and up to 512 MiB of uncompressed module files. Identical built files produce identical archives under the same Node.js runtime.
 
-Keep LICENSE and THIRD_PARTY_NOTICES.md in every package. Do not mark a Foundry version as `compatibility.verified` until it has been tested in an actual Foundry world. That field is intentionally optional in the starter. Packaging tests do not replace Foundry runtime checks with GM and player clients.
+Include `LICENSE` and the [README license notices](../README.md#license) in every package. Do not mark a Foundry version as `compatibility.verified` until it has been tested in an actual Foundry world. That field is intentionally optional in the starter. Packaging tests do not replace Foundry runtime checks with GM and player clients.
