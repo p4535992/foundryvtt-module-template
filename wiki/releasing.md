@@ -77,7 +77,7 @@ The prerelease is tagged and published with GitHub's prerelease flag, and its ma
 
 ## Publication guarantees and reruns
 
-The .github/workflows/release.yml workflow contains both build and publish jobs. The build job has read-only repository permissions. It passes the four verified files to a separate publication job through an artifact identified by its exact artifact ID; the download fails on an artifact digest mismatch. Only the publication job has contents write permission, and GH_TOKEN is exposed only to the publication helper. That job does not install dependencies or run npm scripts. No personal access token, Discord secret, or Foundry publication secret is required.
+The .github/workflows/release.yml workflow contains both build and publish jobs. The build job has read-only repository permissions. It passes the four verified files to a separate publication job through an artifact identified by its exact artifact ID; the download fails on an artifact digest mismatch. Only the publication job has contents write permission, and GH_TOKEN is exposed only to the publication helper. That job does not install dependencies or run npm scripts. GitHub provides the repository token for this job.
 
 The helper checks the explicitly requested version, channel, commit, and verified package again before publication. Publication jobs are serialized across the repository, while independent builds can run in parallel. An existing tag is accepted only if it already points to that exact commit; tags are never moved. An existing published release is refused, so rerunning a successful release cannot replace its assets. Publish a new version when code changes. Stable publication also refuses to replace a newer latest stable release with an older version.
 
@@ -87,16 +87,9 @@ An interrupted draft may be resumed only for the same tag, source commit, and re
 
 Push an unprefixed SemVer tag for a commit with the corresponding dated changelog entry. The tag workflow verifies the same package as a manual run, uploads both assets and leaves a draft for review. Publish it on GitHub or run **Create Release** manually against the same commit, version and channel to repeat the publication checks. Tags created by the manual workflow use the repository token and do not start a second build.
 
-## Optional publication destinations
+## Announce or list a release manually
 
-The **Publish** workflow handles stable GitHub releases. A maintainer publishing a draft triggers the release event. The manual release workflow calls **Publish** directly after successful publication with the repository token. Prereleases skip both destinations.
-
-| Repository Actions secret | Destination                                                                                                                                     |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DISCORD_WEBHOOK_URL`     | Discord channel webhook for release announcements. Mentions are disabled.                                                                       |
-| `PACKAGE_TOKEN`           | Foundry package-directory release token for the module id in the attached manifest. Register the package and configure its release token first. |
-
-The Foundry publication action requires `compatibility.verified` in the attached manifest. Test the module in a licensed Foundry instance, set that field in `src/module.json` to the version you tested, then create the release. Each destination runs independently and skips when its secret is absent. If publication to a destination fails, rerun the failed job in the original workflow run. The verified GitHub release is already available.
+After publishing a stable release on GitHub, share its release page on Discord or submit the version through the Foundry package management page. For the Foundry submission, use the `module.json` asset URL for that exact release tag. Record the Foundry build you tested in `src/module.json` under `compatibility.verified` before building the release.
 
 The separate **Check** workflow runs on branch pushes and manual requests. No workflow is triggered by a pull request, a schedule, or an upstream update bot.
 

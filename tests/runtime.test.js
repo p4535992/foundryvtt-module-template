@@ -1,3 +1,4 @@
+import { HandlebarsHelpers } from "../src/scripts/handlebars-helpers.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ModuleApi, moduleApi } from "../src/scripts/api.js";
@@ -358,4 +359,33 @@ test("real libWrapper is preferred without creating a fallback registration", (t
   assert.equal(getLibWrapper(), real);
   delete globalThis.libWrapper;
   assert.equal(getLibWrapper(), LibWrapperFallback);
+});
+
+test("template helpers use the module namespace and preserve existing registrations", (t) => {
+  const original = globalThis.Handlebars;
+  t.after(() => {
+    if (original === undefined) delete globalThis.Handlebars;
+    else globalThis.Handlebars = original;
+  });
+  const core = (text) => text;
+  const registry = { localize: core };
+  globalThis.Handlebars = { helpers: registry, registerHelper: (helpers) => Object.assign(registry, helpers) };
+  HandlebarsHelpers.register();
+  assert.deepEqual(registry, { localize: core });
+
+  class CustomHelpers extends HandlebarsHelpers {
+    static helpers = { localize: (text) => text.toUpperCase() };
+  }
+  CustomHelpers.register();
+  CustomHelpers.register();
+  const key = `${MODULE_ID}-localize`;
+  assert.equal(registry[key]("hello"), "HELLO");
+  assert.equal(registry.localize, core);
+
+  class ConflictingHelpers extends HandlebarsHelpers {
+    static helpers = { fresh: core, localize: core };
+  }
+  assert.throws(() => ConflictingHelpers.register(), /already registered/);
+  assert.equal(registry[key], CustomHelpers.helpers.localize);
+  assert.equal(Object.hasOwn(registry, `${MODULE_ID}-fresh`), false);
 });

@@ -6,10 +6,14 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ### Added
 
+- Added a module-scoped Handlebars helper registry for application templates.
+
 - Linked JavaScript and TypeScript templates with matching layouts.
-- Verified drafts for version tags and optional stable release publication to Discord and the Foundry package directory.
+- Verified GitHub release drafts for version tags.
 
 ### Changed
+
+- Moved Foundry package-directory submissions and Discord announcements to manual steps.
 
 - Fixed package checks on clean checkouts with declared compendiums by compiling the source packs in temporary storage.
 - Moved development commands into `build/` alongside the build and release scripts. Existing npm commands keep their names.

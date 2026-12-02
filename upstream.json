@@ -5,12 +5,8 @@
   "reviewedOn": "2026-12-02",
   "files": [
     {
-      "path": ".github/workflows/publish.yml",
-      "gitBlobSha": "008d61367c2419eae8a8f99c1325537847ae5233"
-    },
-    {
       "path": ".github/workflows/release.yml",
-      "gitBlobSha": "05e6744f01a1f6fa02a461a94fdf5bc6e51023c1"
+      "gitBlobSha": "9f7104550f4c7ab97cc24a6eaf886e4956a67527"
     },
     {
       "path": "LICENSE",
@@ -18,7 +14,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "a2d3ca2c2c365abdcb028d5a425a595756d80558"
+      "gitBlobSha": "5814242dfe7d2efa5a8a0d332050c84a04d9d550"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -109,12 +105,16 @@
       "gitBlobSha": "20c5adacac9601bf321a3a0d0cc59b84bf18411c"
     },
     {
+      "path": "src/scripts/handlebars-helpers.js",
+      "gitBlobSha": "599d1d7b61712b5decbc3f9b5a8a72fe91593900"
+    },
+    {
       "path": "src/scripts/hooks/index.js",
       "gitBlobSha": "24c2005669945fdd17689f9531e2acfea69d5999"
     },
     {
       "path": "src/scripts/hooks/init.js",
-      "gitBlobSha": "7004ff860eec177deff4a726696f6ebc500562d4"
+      "gitBlobSha": "3cf6c06292cd8e075fbf37b688bd8246fc9f8221"
     },
     {
       "path": "src/scripts/hooks/setup.js",
@@ -170,12 +170,6 @@
     }
   ],
   "actionPins": [
-    {
-      "repository": "cs96and/FoundryVTT-release-package",
-      "tag": "v1",
-      "sha": "e27cef796b4dd34493c1bc29e00fc772b89715d6",
-      "verifiedOn": "2026-12-02"
-    },
     {
       "repository": "actions/checkout",
       "tag": "v7",

@@ -22,7 +22,7 @@ The current module and package version is **14.1.0**, targeting Foundry VTT 14. 
 - Optional libWrapper integration with no registered wrappers in a fresh module.
 - Targeted renaming, safe Foundry linking, a launcher, and optional compendium tools.
 - Release assets named `module.json` and `module.zip`, with the module-id directory inside the archive.
-- Branch checks, verified release drafts from version tags, manual stable/prerelease publication, and optional Discord and Foundry package-directory integrations.
+- Branch checks, verified release drafts from version tags, manual stable/prerelease publication on GitHub.
 - Versioned guides in `wiki/`, consistent formatting, and manual upstream source comparison.
 
 The template targets Foundry v14. Set `compatibility.verified` only after testing the derived module in an actual Foundry build. Automated source checks do not establish runtime compatibility.
@@ -93,6 +93,7 @@ src/
     api.js                    ModuleApi class and readiness contract
     module-registry.js        API attachment and guarded runtime socket alias
     settings.js               Client debug setting registration and access
+    handlebars-helpers.js     Module-scoped Handlebars helper registry
     logger.js                 Module-scoped diagnostics
     wrappers.js               Optional libWrapper integration
     socket/
@@ -293,7 +294,7 @@ Stable publication must advance the latest stable version. Prereleases are expli
 
 Pushing an unprefixed version tag (for example, `14.1.1`) runs the same checks and prepares a draft with both verified assets. Review and publish the draft on GitHub, or use the manual workflow for that same commit and version.
 
-For stable releases, set `DISCORD_WEBHOOK_URL` to announce the release on Discord, and `PACKAGE_TOKEN` to publish the version to the Foundry package directory after recording the tested Foundry version in `src/module.json` under `compatibility.verified`. Each integration is optional and uses the assets from the exact published tag. See [release configuration](wiki/releasing.md#optional-publication-destinations).
+After publishing a stable GitHub release, submit its tagged manifest to the Foundry package directory and share the release on Discord manually if desired.
 
 ### Install a published release
 

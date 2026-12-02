@@ -16,6 +16,7 @@ The runtime is JavaScript ES modules targeting Foundry VTT 14. Foundry loads the
 | `src/scripts/socket/handlers.js`              | Named remote actions and their authorization policies                                         |
 | `src/scripts/socket/socketlib-proxy.js`       | Opt-in socketlib-style instance methods over the native service                               |
 | `src/scripts/settings.js`                     | Registration and access for the real client debug setting                                     |
+| `src/scripts/handlebars-helpers.js`           | Module-scoped template helper registration during init                                        |
 | `src/scripts/logger.js`                       | Module diagnostics and user-facing error reporting                                            |
 | `src/scripts/applications/module-settings.js` | `ModuleSettingsApplication`                                                                   |
 | `src/scripts/wrappers.js`                     | Optional libWrapper registrations; empty by default                                           |
@@ -160,7 +161,21 @@ The [socketlib migration guide](socketlib-migration.md) lists the supported inst
 
 Debug uses client scope and defaults to false. A player changing it changes that client's diagnostics, not shared world behavior or global hook debugging. Setting definitions are registered during init; saved values are read from setup onward.
 
-The application builds localization keys and resource paths from the constants module. It uses Foundry's built-in template helpers and registers no global Handlebars helper. Its generic `ModuleSettingsApplication` class, template filename, and `.module-settings` styles remain reusable after an identity change.
+The application builds localization keys and resource paths from the constants module. It uses Foundry's built-in `localize` helper. Its generic `ModuleSettingsApplication` class, template filename, and `.module-settings` styles remain reusable after an identity change.
+
+### Writing templates and helpers for Foundry 14
+
+Author application parts as HTML in `.hbs` files under `src/templates/`. Give each part a single outer HTML element and list its template path in `static PARTS` on a class extending `HandlebarsApplicationMixin(ApplicationV2)`. Prepare values in `_prepareContext` and use `_preparePartContext` for part-specific data. For an HTML string outside an application, call `foundry.applications.handlebars.renderTemplate(path, data)`. See [Foundry's application guide](https://foundryvtt.com/api/v14/modules/foundry.applications.html) and [core Handlebars helpers](https://foundryvtt.com/api/v14/modules/foundry.applications.handlebars.html).
+
+For a reusable display transformation, add a function to `HandlebarsHelpers.helpers` in `src/scripts/handlebars-helpers.js`. The init hook registers each function as `<module-id>-<name>`. The starter registry is empty. For example, a module named `my-module` can add this entry to the class:
+
+```js
+static helpers = {
+  uppercase: (text) => typeof text === "string" ? text.toUpperCase() : "",
+};
+```
+
+Use it as `{{my-module-uppercase label}}`. Regular Handlebars expressions escape returned text. If you rename the module, update its helper names in your templates.
 
 ## Optional libWrapper integration
 

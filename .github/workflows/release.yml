@@ -155,13 +155,3 @@ jobs:
           args=(--version "$RELEASE_VERSION" --channel "$RELEASE_CHANNEL" --commit "$SOURCE_COMMIT")
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then args+=(--draft-only); fi
           node build/publish-release.js "${args[@]}"
-
-  distribute:
-    needs: [build, publish]
-    if: github.event_name == 'workflow_dispatch' && needs.build.outputs.channel == 'stable'
-    uses: ./.github/workflows/publish.yml
-    with:
-      tag: ${{ needs.build.outputs.tag }}
-    secrets:
-      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-      PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
