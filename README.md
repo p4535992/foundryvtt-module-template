@@ -295,7 +295,7 @@ Stable publication must advance the latest stable version. Prereleases are expli
 
 Pushing an unprefixed version tag (for example, `14.1.1`) runs the same checks and prepares a draft with both verified assets. Review and publish the draft on GitHub, or use the manual workflow for that same commit and version.
 
-For stable releases, set `DISCORD_WEBHOOK_URL` to announce the release on Discord, and `PACKAGE_TOKEN` to publish the version to the Foundry package directory. Each integration is optional and uses the assets from the exact published tag. See [release configuration](wiki/releasing.md#optional-publication-destinations).
+For stable releases, set `DISCORD_WEBHOOK_URL` to announce the release on Discord, and `PACKAGE_TOKEN` to publish the version to the Foundry package directory after recording the tested Foundry version in `src/module.json` under `compatibility.verified`. Each integration is optional and uses the assets from the exact published tag. See [release configuration](wiki/releasing.md#optional-publication-destinations).
 
 ### Install a published release
 

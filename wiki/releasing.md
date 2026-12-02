@@ -96,7 +96,7 @@ The **Publish** workflow handles stable GitHub releases. A maintainer publishing
 | `DISCORD_WEBHOOK_URL`     | Discord channel webhook for release announcements. Mentions are disabled.                                                                       |
 | `PACKAGE_TOKEN`           | Foundry package-directory release token for the module id in the attached manifest. Register the package and configure its release token first. |
 
-Each destination runs independently and skips when its secret is absent. If publication to a destination fails, rerun the failed job in the original workflow run. The verified GitHub release is already available.
+The Foundry publication action requires `compatibility.verified` in the attached manifest. Test the module in a licensed Foundry instance, set that field in `src/module.json` to the version you tested, then create the release. Each destination runs independently and skips when its secret is absent. If publication to a destination fails, rerun the failed job in the original workflow run. The verified GitHub release is already available.
 
 The separate **Check** workflow runs on branch pushes and manual requests. No workflow is triggered by a pull request, a schedule, or an upstream update bot.
 
