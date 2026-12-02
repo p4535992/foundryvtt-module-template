@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "2d80aacc8493b34ce179e797415ae3701def98b2"
+      "gitBlobSha": "cbd3784b3e3cb140efde0f5d1f6513b10c716356"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -66,7 +66,7 @@
     },
     {
       "path": "src/scripts/api.js",
-      "gitBlobSha": "5c4d65864ba1f827c488f3639bb70dbd6a2b3847"
+      "gitBlobSha": "efeb588c44b14ed36c491f4928269e682654155c"
     },
     {
       "path": "src/scripts/applications/module-settings.js",
@@ -82,7 +82,7 @@
     },
     {
       "path": "src/scripts/hooks/init.js",
-      "gitBlobSha": "f29b3830b2b70955ab36c09810edbc807a2d01be"
+      "gitBlobSha": "7004ff860eec177deff4a726696f6ebc500562d4"
     },
     {
       "path": "src/scripts/hooks/setup.js",
@@ -105,16 +105,16 @@
       "gitBlobSha": "4bcb9b6427131a26ffe472e34239d93019446a6a"
     },
     {
-      "path": "src/scripts/socket-handlers.js",
-      "gitBlobSha": "83a37c297c87a1ed08c1f06699631e250076bb87"
+      "path": "src/scripts/socket/handlers.js",
+      "gitBlobSha": "92d1f1f6e1641077662ee4eb152acf94b2ffd8a5"
     },
     {
-      "path": "src/scripts/socket.js",
-      "gitBlobSha": "ca6eb336e403e28f2ae3d73c5eeab77b967afadf"
+      "path": "src/scripts/socket/module-socket.js",
+      "gitBlobSha": "82d2666da756c23b8448dd903b13e3cd7c67a0ca"
     },
     {
-      "path": "src/scripts/socketlib-proxy.js",
-      "gitBlobSha": "0efb6d81271f980459bc61ba3331e186e9f59b8a"
+      "path": "src/scripts/socket/socketlib-proxy.js",
+      "gitBlobSha": "2a60b8207cbf97393b85863046ac812872b3d743"
     },
     {
       "path": "src/scripts/wrappers.js",
@@ -158,7 +158,7 @@
     },
     {
       "path": "wiki/socketlib-migration.md",
-      "gitBlobSha": "a48c766a74c751abb77ddfd4f4e6e26c21d89bce"
+      "gitBlobSha": "ea3428b67d5148842aa567b565bc9af943fa5887"
     }
   ],
   "actionPins": [
@@ -204,7 +204,7 @@
       "decision": "Original ModuleApi readiness and status contract, reusable client-debug settings application, and guarded runtime socket alias preserving serialized manifest data."
     },
     {
-      "localPaths": ["src/scripts/socket.js", "src/scripts/socket-handlers.js"],
+      "localPaths": ["src/scripts/socket/module-socket.js", "src/scripts/socket/handlers.js"],
       "decision": "Original native Foundry 14 query adapter with namespaced registration, canonical caller context, explicit authorization, QUERY_USER checks, and unchanged multi-user settled results. No socketlib implementation is copied or required.",
       "references": [
         "https://foundryvtt.com/api/v14/variables/CONFIG.queries.html",
@@ -219,7 +219,7 @@
       "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
     },
     {
-      "localPaths": ["src/scripts/socketlib-proxy.js", "wiki/socketlib-migration.md"],
+      "localPaths": ["src/scripts/socket/socketlib-proxy.js", "wiki/socketlib-migration.md"],
       "decision": "Original opt-in adapter for documented socketlib instance methods over ModuleSocket: variadic arguments, local handler-reference lookup, awaited single-user results including undefined, non-blocking broadcasts with error reporting, explicit caller authorization, and ownership-guarded cleanup. API contracts were reviewed without copying socketlib implementation code or emulating its globals, factories, events, protocol, or error classes.",
       "references": [
         "https://github.com/farling42/foundryvtt-socketlib/blob/develop/README.md",

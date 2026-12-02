@@ -1,4 +1,4 @@
-import { MODULE_ID } from "./constants.js";
+import { MODULE_ID } from "../constants.js";
 import { SocketlibProxy } from "./socketlib-proxy.js";
 
 const MAX_TIMEOUT = 2_147_483_647;

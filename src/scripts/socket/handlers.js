@@ -1,5 +1,5 @@
-import { moduleApi } from "./api.js";
-import { moduleSocket } from "./socket.js";
+import { moduleApi } from "../api.js";
+import { moduleSocket } from "./module-socket.js";
 
 function getStatus() {
   return moduleApi.getStatus();

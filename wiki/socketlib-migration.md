@@ -31,11 +31,11 @@ Hooks.once("socketlib.ready", () => {
 });
 ```
 
-In this template, add the compatibility registration to `src/scripts/socket-handlers.js`. The existing `registerSocketHandlers` function is called on every client during init. Keep the starter's status registrations and add your handler and an explicit policy:
+In this template, add the compatibility registration to `src/scripts/socket/handlers.js`. The existing `registerSocketHandlers` function is called on every client during init. Keep the starter's status registrations and add your handler and an explicit policy:
 
 ```js
-import { moduleApi } from "./api.js";
-import { moduleSocket } from "./socket.js";
+import { moduleApi } from "../api.js";
+import { moduleSocket } from "./module-socket.js";
 
 function getStatus() {
     return moduleApi.getStatus();
@@ -107,11 +107,11 @@ Ordinary function callbacks receive a frozen `this` context containing a frozen 
 
 An inactive proxy, unknown handler reference, lost registration ownership, or a non-array `executeForUsers` recipient list rejects before dispatch. After a broadcast starts, native JSON, permission, handler, and transport failures are reported separately. They do not retroactively reject the broadcast promise.
 
-The cached `.compat` proxy reports those failures with `logger.error`. For a feature that needs its own reporter, construct a separate proxy and register its handlers on every client during init:
+The cached `.compat` proxy reports those failures with `logger.error`. For a feature that needs its own reporter, construct a separate proxy and register its handlers on every client during init. For example, from a file in `src/scripts/`:
 
 ```js
-import { SocketlibProxy } from "./socketlib-proxy.js";
-import { moduleSocket } from "./socket.js";
+import { SocketlibProxy } from "./socket/socketlib-proxy.js";
+import { moduleSocket } from "./socket/module-socket.js";
 
 const featureSocket = new SocketlibProxy(moduleSocket, {
     onError(error, { method, action, userId }) {

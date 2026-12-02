@@ -1,5 +1,5 @@
 import { getModuleVersion, MODULE_ID, MODULE_TITLE } from "./constants.js";
-import { moduleSocket } from "./socket.js";
+import { moduleSocket } from "./socket/module-socket.js";
 
 /** The public interface registered at game.modules.get(MODULE_ID).api. */
 export class ModuleApi {

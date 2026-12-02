@@ -12,9 +12,9 @@ The runtime is JavaScript ES modules targeting Foundry VTT 14. Foundry loads the
 | `src/scripts/hooks/`                          | Foundry `init`, `setup`, and `ready` handlers                                                 |
 | `src/scripts/api.js`                          | `ModuleApi`, readiness, status, and settings-window access                                    |
 | `src/scripts/module-registry.js`              | API attachment and guarded runtime socket alias                                               |
-| `src/scripts/socket.js`                       | `ModuleSocket`, backed by native Foundry queries                                              |
-| `src/scripts/socket-handlers.js`              | Named remote actions and their authorization policies                                         |
-| `src/scripts/socketlib-proxy.js`              | Opt-in socketlib-style instance methods over the native service                               |
+| `src/scripts/socket/module-socket.js`         | `ModuleSocket`, backed by native Foundry queries                                              |
+| `src/scripts/socket/handlers.js`              | Named remote actions and their authorization policies                                         |
+| `src/scripts/socket/socketlib-proxy.js`       | Opt-in socketlib-style instance methods over the native service                               |
 | `src/scripts/settings.js`                     | Registration and access for the real client debug setting                                     |
 | `src/scripts/logger.js`                       | Module diagnostics and user-facing error reporting                                            |
 | `src/scripts/applications/module-settings.js` | `ModuleSettingsApplication`                                                                   |

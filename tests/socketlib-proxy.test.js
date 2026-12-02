@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ModuleSocket } from "../src/scripts/socket.js";
-import { SocketlibProxy } from "../src/scripts/socketlib-proxy.js";
+import { ModuleSocket } from "../src/scripts/socket/module-socket.js";
+import { SocketlibProxy } from "../src/scripts/socket/socketlib-proxy.js";
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve));
 

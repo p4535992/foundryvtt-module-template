@@ -5,7 +5,7 @@ import { onInit } from "../src/scripts/hooks/init.js";
 import { onSetup } from "../src/scripts/hooks/setup.js";
 import { onReady } from "../src/scripts/hooks/ready.js";
 import { MODULE_ID, MODULE_PATH, MODULE_TITLE, translationKey } from "../src/scripts/constants.js";
-import { moduleSocket } from "../src/scripts/socket.js";
+import { moduleSocket } from "../src/scripts/socket/module-socket.js";
 import { getLibWrapper, LibWrapperFallback } from "../src/scripts/lib/libwrapper-shim.js";
 import { configureLogging, reportError } from "../src/scripts/logger.js";
 

@@ -1,4 +1,4 @@
-import { logger } from "./logger.js";
+import { logger } from "../logger.js";
 
 const allowGM = (user) => user.isGM === true;
 const reportBroadcastError = (error, context) =>
