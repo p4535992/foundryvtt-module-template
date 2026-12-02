@@ -46,12 +46,12 @@ Changing a baseline hash records a review decision. Do not update it automatical
 | Separate static and TypeScript trees    | A unified src/ tree with module.json, module.js, lang/, styles/, templates/, assets/, and scripts/                                    |
 | Vite ES module build                    | ES module output and Foundry globals, with module files under dist/&lt;module-id&gt;/; TypeScript-only path aliases are omitted       |
 | Upstream ZIP name and root layout       | module.zip containing one directory named after the module id                                                                         |
-| Tag-triggered draft release             | Separate manual stable/prerelease workflows that validate a selected commit, create its tag, and publish verified assets              |
+| Tag-triggered draft release             | Verified drafts from pushed tags; manual stable/prerelease publication uses the same packaging and verification jobs                  |
 | GitHub-generated release notes          | Curated version entries from CHANGELOG.md and maintained English installation instructions, preserving unrelated author-written notes |
-| Discord and Foundry website publication | Omitted                                                                                                                               |
+| Discord and Foundry website publication | Optional per repository through Actions secrets                                                                                       |
 | Development hot updates                 | Local rebuild and reload behavior documented for this implementation; no claim of identical behavior to every upstream HMR feature    |
 
-Upstream publish.yml remains in the comparison allowlist to track its Discord and Foundry website publication role. Locally, the single release.yml publishes verified GitHub release assets for both stable and prerelease channels; it does not publish to those external destinations.
+The local publish.yml announces stable releases on Discord and submits the version-specific manifest to the Foundry directory when the corresponding secrets are configured.
 
 The upstream compatibility shim is adapted into src/scripts/lib/libwrapper-shim.js. Its Rui Pinheiro MIT notice is retained in THIRD_PARTY_NOTICES.md. The root LICENSE preserves the DFreds MIT notice.
 

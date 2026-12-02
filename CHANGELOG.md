@@ -4,6 +4,11 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+### Added
+
+- Linked JavaScript and TypeScript templates with matching layouts.
+- Verified drafts for version tags and optional stable release publication to Discord and the Foundry package directory.
+
 ## [14.1.0] - 2026-11-20
 
 ### Added

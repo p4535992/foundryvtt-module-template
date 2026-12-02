@@ -28,7 +28,7 @@ npm run release:prepare -- --tag 14.0.0 --repository your-account/example-module
 npm run verify:package -- --artifacts artifacts --tag 14.0.0 --repository your-account/example-module
 ```
 
-Replace the example repository and tags after creating your own module. The local release:prepare command requires `--tag`; it never guesses a version from source files. The chosen `14.0.0` tag produces generated `module.json.version` `14.0.0` and a download URL containing the exact tag. A leading `v` is rejected rather than normalized. GitHub Actions also requires a manual `version` input.
+Replace the example repository and tags after creating your own module. The local release:prepare command requires `--tag`; it never guesses a version from source files. The chosen `14.0.0` tag produces generated `module.json.version` `14.0.0` and a download URL containing the exact tag. A leading `v` is rejected rather than normalized. Manual runs take a `version` input. Tag pushes take the version from the tag name.
 
 The release command creates a fresh temporary directory beneath .release-stage/, builds there, and packages that result. It does not package an existing development dist/ directory. If the manifest declares compendiums, it compiles them from packs-src/ into that same isolated output; a declared pack without source data fails the release.
 
@@ -77,13 +77,28 @@ The prerelease is tagged and published with GitHub's prerelease flag, and its ma
 
 ## Publication guarantees and reruns
 
-The single manual .github/workflows/release.yml contains both build and publish jobs. The build job has read-only repository permissions. It passes the four verified files to a separate publication job through an artifact identified by its exact artifact ID; the download fails on an artifact digest mismatch. Only the publication job has contents write permission, and GH_TOKEN is exposed only to the publication helper. That job does not install dependencies or run npm scripts. No personal access token, Discord secret, or Foundry publication secret is required.
+The .github/workflows/release.yml workflow contains both build and publish jobs. The build job has read-only repository permissions. It passes the four verified files to a separate publication job through an artifact identified by its exact artifact ID; the download fails on an artifact digest mismatch. Only the publication job has contents write permission, and GH_TOKEN is exposed only to the publication helper. That job does not install dependencies or run npm scripts. No personal access token, Discord secret, or Foundry publication secret is required.
 
 The helper checks the explicitly requested version, channel, commit, and verified package again before publication. Publication jobs are serialized across the repository, while independent builds can run in parallel. An existing tag is accepted only if it already points to that exact commit; tags are never moved. An existing published release is refused, so rerunning a successful release cannot replace its assets. Publish a new version when code changes. Stable publication also refuses to replace a newer latest stable release with an older version.
 
 An interrupted draft may be resumed only for the same tag, source commit, and release channel. Rerun the original workflow execution to keep its selected commit. If its temporary build artifact has expired, rerun all jobs to rebuild it. A failure before publication leaves any created release as a draft; it is not exposed as a completed release without its assets. A branch advancing after dispatch does not change the commit being released.
 
-Release publication is manual. Publishing the draft does not start another release workflow. The separate **Check** workflow runs on branch pushes and manual requests. No workflow is triggered by a pull request, a schedule, or an upstream update bot.
+## Drafts from version tags
+
+Push an unprefixed SemVer tag for a commit with the corresponding dated changelog entry. The tag workflow verifies the same package as a manual run, uploads both assets and leaves a draft for review. Publish it on GitHub or run **Create Release** manually against the same commit, version and channel to repeat the publication checks. Tags created by the manual workflow use the repository token and do not start a second build.
+
+## Optional publication destinations
+
+The **Publish** workflow handles stable GitHub releases. A maintainer publishing a draft triggers the release event. The manual release workflow calls **Publish** directly after successful publication with the repository token. Prereleases skip both destinations.
+
+| Repository Actions secret | Destination                                                                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DISCORD_WEBHOOK_URL`     | Discord channel webhook for release announcements. Mentions are disabled.                                                                       |
+| `PACKAGE_TOKEN`           | Foundry package-directory release token for the module id in the attached manifest. Register the package and configure its release token first. |
+
+Each destination runs independently and skips when its secret is absent. If publication to a destination fails, rerun the failed job in the original workflow run. The verified GitHub release is already available.
+
+The separate **Check** workflow runs on branch pushes and manual requests. No workflow is triggered by a pull request, a schedule, or an upstream update bot.
 
 ## Release description
 

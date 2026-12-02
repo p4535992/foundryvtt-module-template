@@ -1,7 +1,9 @@
 name: Create Release
-run-name: Release ${{ inputs.version }} (${{ inputs.channel }}) from ${{ github.ref_name }}
+run-name: Prepare ${{ inputs.version || github.ref_name }} from ${{ github.ref_name }}
 
 on:
+  push:
+    tags: ["[0-9]*"]
   workflow_dispatch:
     inputs:
       channel:
@@ -22,6 +24,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'push' || !github.event.deleted
     name: Validate and package
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -51,7 +54,7 @@ jobs:
       - name: Validate the requested version, channel, and selected revision
         id: request
         env:
-          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
           RELEASE_CHANNEL: ${{ inputs.channel }}
           SOURCE_COMMIT: ${{ github.sha }}
         run: |
@@ -59,12 +62,13 @@ jobs:
           import fs from "node:fs";
           import { execFileSync } from "node:child_process";
           import { normalizeReleaseRequest } from "./build/publish-release.js";
-          const request = normalizeReleaseRequest(
-            process.env.RELEASE_VERSION,
-            process.env.RELEASE_CHANNEL,
-            process.env.SOURCE_COMMIT,
-          );
+          const version = process.env.RELEASE_VERSION;
+          const channel = process.env.RELEASE_CHANNEL || (version.split("+")[0].includes("-") ? "prerelease" : "stable");
           const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+          const commit = execFileSync("git", ["rev-parse", process.env.SOURCE_COMMIT + "^{commit}"], {
+            encoding: "utf8",
+          }).trim();
+          const request = normalizeReleaseRequest(version, channel, commit);
           if (head !== request.commit) throw new Error("The checkout does not match the selected workflow revision.");
           const outputs = {
             version: request.version,
@@ -109,7 +113,7 @@ jobs:
           compression-level: 0
 
   publish:
-    name: Publish ${{ needs.build.outputs.tag }}
+    name: Upload verified release assets
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -144,7 +148,20 @@ jobs:
           merge-multiple: true
           digest-mismatch: error
 
-      - name: Create the associated tag and publish the completed release
+      - name: Prepare the draft or publish the completed release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node build/publish-release.js --version "$RELEASE_VERSION" --channel "$RELEASE_CHANNEL" --commit "$SOURCE_COMMIT"
+        run: |
+          args=(--version "$RELEASE_VERSION" --channel "$RELEASE_CHANNEL" --commit "$SOURCE_COMMIT")
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then args+=(--draft-only); fi
+          node build/publish-release.js "${args[@]}"
+
+  distribute:
+    needs: [build, publish]
+    if: github.event_name == 'workflow_dispatch' && needs.build.outputs.channel == 'stable'
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ needs.build.outputs.tag }}
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}

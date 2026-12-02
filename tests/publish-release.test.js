@@ -184,6 +184,19 @@ function fakeApi({
   return { api, calls, state, mutations: () => calls.filter((call) => call.method !== "GET") };
 }
 
+test("a tag push leaves a verified draft that manual publication can resume", async (t) => {
+  const input = artifactFixture(t);
+  const stub = fakeApi();
+  const draft = await publishRelease({ ...input, api: stub.api, draftOnly: true });
+  assert.equal(draft.draft, true);
+  assert.equal(stub.state.releases[0].make_latest, "false");
+  assert.deepEqual(stub.state.assets.map((asset) => asset.name).sort(), ["module.json", "module.zip"]);
+  const published = await publishRelease({ ...input, api: stub.api });
+  assert.equal(published.draft, false);
+  assert.equal(published.releaseId, draft.releaseId);
+  assert.equal(stub.state.uploads, 2);
+});
+
 test("publication request normalization separates channels and accepts only pinned full commits", () => {
   assert.deepEqual(normalizeReleaseRequest(VERSION, "stable", COMMIT.toUpperCase()), {
     version: VERSION,

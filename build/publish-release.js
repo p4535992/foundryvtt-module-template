@@ -202,6 +202,7 @@ export async function publishRelease({
   channel,
   commit,
   repository,
+  draftOnly = false,
   projectRoot = PROJECT_ROOT,
   artifactDirectory = path.join(projectRoot, "artifacts"),
   api,
@@ -275,21 +276,22 @@ export async function publishRelease({
   const freshRelease = await api.request("GET", `${base}/releases/${release.id}`);
   assertOwnedDraft(freshRelease, request);
   await assertStablePromotion(api, base, request);
-  const published = await api.request("PATCH", `${base}/releases/${release.id}`, {
+  const updated = await api.request("PATCH", `${base}/releases/${release.id}`, {
     json: {
       body: updateReleaseBody(freshRelease.body, artifacts.installation, artifacts.changes),
-      draft: false,
+      draft: draftOnly,
       prerelease: request.prerelease,
-      make_latest: request.prerelease ? "false" : "true",
+      make_latest: draftOnly || request.prerelease ? "false" : "true",
     },
   });
-  if (published.draft || published.tag_name !== request.tag || published.prerelease !== request.prerelease) {
-    throw new Error("GitHub did not confirm the expected published release state.");
+  if (updated.draft !== draftOnly || updated.tag_name !== request.tag || updated.prerelease !== request.prerelease) {
+    throw new Error("GitHub did not confirm the expected release state.");
   }
   return {
     ...request,
-    releaseId: published.id,
-    url: published.html_url ?? `https://github.com/${repository}/releases/tag/${encodeURIComponent(request.tag)}`,
+    draft: updated.draft,
+    releaseId: updated.id,
+    url: updated.html_url ?? `https://github.com/${repository}/releases/tag/${encodeURIComponent(request.tag)}`,
     assets: confirmedAssets.map(({ name, size, digest }) => ({ name, size, digest })),
   };
 }
@@ -301,21 +303,24 @@ async function main() {
       channel: { type: "string" },
       commit: { type: "string" },
       repository: { type: "string" },
+      "draft-only": { type: "boolean", default: false },
       artifacts: { type: "string", default: "artifacts" },
     },
   });
   const result = await publishRelease({
+    draftOnly: values["draft-only"],
     version: values.version,
     channel: values.channel,
     commit: values.commit,
     repository: values.repository ?? process.env.GITHUB_REPOSITORY,
     artifactDirectory: path.resolve(PROJECT_ROOT, values.artifacts),
   });
-  console.log(`Published ${result.tag} at ${result.commit}: ${result.url}`);
+  const status = result.draft ? "Prepared draft" : "Published";
+  console.log(`${status} ${result.tag} at ${result.commit}: ${result.url}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      `## Published ${result.tag}\n\n[Open the ${result.channel}](${result.url}).\n\nTag commit: \`${result.commit}\`.\n`,
+      `## ${status} ${result.tag}\n\n[Open the ${result.channel}](${result.url}).\n\nTag commit: \`${result.commit}\`.\n`,
     );
   }
 }

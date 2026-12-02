@@ -1,0 +1,55 @@
+name: Publish
+
+on:
+  release:
+    types: [released]
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      DISCORD_WEBHOOK_URL:
+        required: false
+      PACKAGE_TOKEN:
+        required: false
+
+permissions: {}
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  discord:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Announce the stable release on Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [[ -z "$WEBHOOK" ]]; then echo "Discord is not configured."; exit 0; fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          jq -n --arg text "$GITHUB_REPOSITORY $TAG is available: $url" \
+            '{content:$text, allowed_mentions:{parse:[]}}' |
+            curl --fail --silent --show-error --output /dev/null --json @- "$WEBHOOK"
+
+  foundry:
+    if: github.event_name != 'release' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the exact manifest to the Foundry package directory
+        env:
+          PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
+        run: |
+          if [[ -z "$PACKAGE_TOKEN" ]]; then echo "Foundry publication is not configured."; exit 0; fi
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          manifest="$base/download/$TAG/module.json"
+          curl --fail --silent --show-error --location --proto '=https' "$manifest" -o manifest.json
+          jq -e --arg tag "$TAG" '.version == $tag and (.id | type == "string")' manifest.json > /dev/null
+          jq --arg manifest "$manifest" --arg notes "$base/tag/$TAG" \
+            '{id, release:{version, compatibility, manifest:$manifest, notes:$notes}}' manifest.json |
+            curl --fail-with-body --silent --show-error --header "Authorization: $PACKAGE_TOKEN" \
+              --json @- https://api.foundryvtt.com/_api/packages/release_version/

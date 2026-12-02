@@ -1,5 +1,7 @@
 # Foundry VTT Module Template
 
+> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts). This repository is the JavaScript version.
+
 [![JavaScript](https://img.shields.io/badge/source-JavaScript-f7df1e)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14_target-orange)](https://foundryvtt.com/api/v14/)
 [![Vite](https://img.shields.io/badge/build-Vite-646cff)](https://vite.dev/guide/)
@@ -22,7 +24,7 @@ This JavaScript template adapts features from [DFreds Module Template TS](https:
 - Optional libWrapper integration with no registered wrappers in a fresh module.
 - Targeted renaming, safe Foundry linking, a launcher, and optional compendium tools.
 - Release assets named `module.json` and `module.zip`, with the module-id directory inside the archive.
-- Automated push checks and one manual stable/prerelease workflow with explicit versions and curated release descriptions.
+- Branch checks, verified release drafts from version tags, manual stable/prerelease publication, and optional Discord and Foundry package-directory integrations.
 - Versioned guides in `wiki/`, consistent formatting, and manual upstream source comparison.
 
 The template targets Foundry v14. Set `compatibility.verified` only after testing the derived module in an actual Foundry build. Automated source checks do not establish runtime compatibility.
@@ -183,27 +185,27 @@ The fallback retains its original MIT attribution. [Third-party notices](THIRD_P
 
 ## Development commands
 
-| Command                                                               | Purpose                                                                 |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `npm run dev`                                                         | Create one development build with source maps.                          |
-| `npm run watch`                                                       | Rebuild while source and copied resources change.                       |
-| `npm run hot`                                                         | Start Vite's local proxy to the running Foundry server.                 |
-| `npm run stage`                                                       | Create a staging build.                                                 |
-| `npm run build`                                                       | Create the production distribution.                                     |
-| `npm run clean`                                                       | Clean managed build output while protecting live compendium data.       |
-| `npm run link`                                                        | Link the built module into the configured Foundry Data directory.       |
-| `npm run foundry -- --version 14`                                     | Launch a configured Foundry installation.                               |
-| `npm run pack`                                                        | Build declared compendiums from source data.                            |
-| `npm run unpack`                                                      | Extract declared compendiums back into editable source data.            |
-| `npm run rename-module -- --help`                                     | Show the identity-change options.                                       |
-| `npm run lint`                                                        | Check JavaScript and JSON/source conventions.                           |
-| `npm run format:check`                                                | Check formatting without changing files.                                |
-| `npm run format`                                                      | Format project text files.                                              |
-| `npm test`                                                            | Run behavioral tests with Node's built-in test runner.                  |
-| `npm run verify:package`                                              | Validate a built module and its manifest paths.                         |
-| `npm run check`                                                       | Run lint, formatting, tests, build, and package verification.           |
-| `npm run release:prepare -- --tag 14.1.1 --repository OWNER/REPO`     | Prepare release assets for the given version.                           |
-| `npm run upstream:check`                                              | Manually compare approved upstream files against the recorded baseline. |
+| Command                                                           | Purpose                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`                                                     | Create one development build with source maps.                          |
+| `npm run watch`                                                   | Rebuild while source and copied resources change.                       |
+| `npm run hot`                                                     | Start Vite's local proxy to the running Foundry server.                 |
+| `npm run stage`                                                   | Create a staging build.                                                 |
+| `npm run build`                                                   | Create the production distribution.                                     |
+| `npm run clean`                                                   | Clean managed build output while protecting live compendium data.       |
+| `npm run link`                                                    | Link the built module into the configured Foundry Data directory.       |
+| `npm run foundry -- --version 14`                                 | Launch a configured Foundry installation.                               |
+| `npm run pack`                                                    | Build declared compendiums from source data.                            |
+| `npm run unpack`                                                  | Extract declared compendiums back into editable source data.            |
+| `npm run rename-module -- --help`                                 | Show the identity-change options.                                       |
+| `npm run lint`                                                    | Check JavaScript and JSON/source conventions.                           |
+| `npm run format:check`                                            | Check formatting without changing files.                                |
+| `npm run format`                                                  | Format project text files.                                              |
+| `npm test`                                                        | Run behavioral tests with Node's built-in test runner.                  |
+| `npm run verify:package`                                          | Validate a built module and its manifest paths.                         |
+| `npm run check`                                                   | Run lint, formatting, tests, build, and package verification.           |
+| `npm run release:prepare -- --tag 14.1.1 --repository OWNER/REPO` | Prepare release assets for the given version.                           |
+| `npm run upstream:check`                                          | Manually compare approved upstream files against the recorded baseline. |
 
 In hot mode, CSS can update without a page reload. JavaScript and other module resources use a full reload so lifecycle hooks and wrappers are not registered twice. Ordinary watch mode updates the output on disk; reload Foundry to load the rebuilt JavaScript.
 
@@ -290,6 +292,10 @@ Commit the intended changes and a dated changelog entry for the exact version yo
 The workflow checks and packages the exact selected commit before creating its tag. It then creates a draft release, uploads and verifies both assets, and publishes the completed release. No tag or release needs to exist before the first run. Existing tags must already point to the same commit; published releases cannot be replaced. A failed upload leaves a draft that can be resumed from the same source revision.
 
 Stable publication must advance the latest stable version. Prereleases are explicitly marked on GitHub and do not replace the stable update feed.
+
+Pushing an unprefixed version tag (for example, `14.1.1`) runs the same checks and prepares a draft with both verified assets. Review and publish the draft on GitHub, or use the manual workflow for that same commit and version.
+
+For stable releases, set `DISCORD_WEBHOOK_URL` to announce the release on Discord, and `PACKAGE_TOKEN` to publish the version to the Foundry package directory. Each integration is optional and uses the assets from the exact published tag. See [release configuration](wiki/releasing.md#optional-publication-destinations).
 
 ### Install a published release
 
