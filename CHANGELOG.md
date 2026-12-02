@@ -4,23 +4,23 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+## [14.1.1] - 2026-12-02
+
 ### Added
 
 - Added a module-scoped Handlebars helper registry for application templates.
-
 - Linked JavaScript and TypeScript templates with matching layouts.
 - Verified GitHub release drafts for version tags.
 
 ### Changed
 
 - Moved Foundry package-directory submissions and Discord announcements to manual steps.
-
-- Fixed package checks on clean checkouts with declared compendiums by compiling the source packs in temporary storage.
 - Moved development commands into `build/` alongside the build and release scripts. Existing npm commands keep their names.
 - Grouped the native socket service, registered handlers, and compatibility adapter under `src/scripts/socket/`. Add new remote operations in `handlers.js`.
 
 ### Fixed
 
+- Fixed package checks on clean checkouts with declared compendiums by compiling the source packs in temporary storage.
 - A freshly renamed module now passes formatting checks on its first build. The installed README links to the bundled development guide.
 
 ## [14.1.0] - 2026-11-20

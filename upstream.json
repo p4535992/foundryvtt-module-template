@@ -14,7 +14,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "86fde03faad3c83d24b256312fb9045b69f66f24"
+      "gitBlobSha": "3946c37fd02b6e3e090bcf636c95e086358b0928"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -78,11 +78,11 @@
     },
     {
       "path": "package-lock.json",
-      "gitBlobSha": "825f80f91c5288c4e907f6d0a557590fa491155e"
+      "gitBlobSha": "8be00a43cd7321211b60a045f717b53951413ce2"
     },
     {
       "path": "package.json",
-      "gitBlobSha": "830936ded92c2c7aeabd07787066ccdedfcc9023"
+      "gitBlobSha": "9e5a0eb81e5677d940624f69eebd2d0e6cfa9054"
     },
     {
       "path": "src/module.js",
@@ -90,7 +90,7 @@
     },
     {
       "path": "src/module.json",
-      "gitBlobSha": "aeeabb6265b6bc98fa72e3e28903899c05c7ee60"
+      "gitBlobSha": "be418d6de859269867508236c59b15cfa2f4e0af"
     },
     {
       "path": "src/scripts/api.js",
@@ -102,7 +102,7 @@
     },
     {
       "path": "src/scripts/constants.js",
-      "gitBlobSha": "20c5adacac9601bf321a3a0d0cc59b84bf18411c"
+      "gitBlobSha": "34088c767ee1b1de386e0668e86e78fbe72e4e10"
     },
     {
       "path": "src/scripts/handlebars-helpers.js",

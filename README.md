@@ -9,7 +9,7 @@
 
 A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules. It combines a small Foundry lifecycle, a settings application, native Foundry 14 remote queries, optional libWrapper integration, development tools, and reproducible release packaging.
 
-The current module and package version is **14.1.0**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and the remaining Foundry runtime validation.
+The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and the remaining Foundry runtime validation.
 
 ## What is included
 
@@ -42,7 +42,7 @@ Create your repository from this project and clone it outside Foundry's data dir
 ```sh
 nvm use
 npm ci
-npm run rename-module -- --id example-module --title "Example Module" --version 14.1.0 --description "An example Foundry VTT module." --repository your-account/example-module
+npm run rename-module -- --id example-module --title "Example Module" --version 14.1.1 --description "An example Foundry VTT module." --repository your-account/example-module
 ```
 
 Only three authored files contain the identity fields that need manual changes:
