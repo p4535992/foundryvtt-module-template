@@ -40,6 +40,8 @@ A licensed Foundry VTT instance is not part of this repository. The automated ch
 
 The manifest targets Foundry generation 14 and leaves compatibility.verified unset. Set that field only after testing a specific Foundry build. Follow the [runtime smoke tests](runtime.md) and [development guide](development.md) when validating a derived module. Confirm the public API, the active socket alias, and that module.toObject(true).socket and module.toJSON().socket retain the manifest boolean after alias installation. Record both GM and player outcomes, including a rejected unauthorized query and a disconnected target. When using `.compat`, also complete its [runtime validation checklist](socketlib-migration.md#runtime-validation); no live Foundry result is claimed for the proxy.
 
+An offline check with the official 14.371 client `Module` class also registered the API, installed and restored the runtime socket alias, and confirmed that both `toObject(true).socket` and `toJSON().socket` stayed boolean throughout. World startup and multiplayer query delivery require separate tests with connected clients.
+
 ## Maintaining the verification record
 
 Keep release-specific test results separate from compatibility claims. Adding a dependency, integration, compendium, or permission-sensitive feature may require additional focused checks. Record the exact Foundry build and client roles used when completing runtime validation.

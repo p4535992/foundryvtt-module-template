@@ -14,7 +14,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "5814242dfe7d2efa5a8a0d332050c84a04d9d550"
+      "gitBlobSha": "86fde03faad3c83d24b256312fb9045b69f66f24"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -66,7 +66,7 @@
     },
     {
       "path": "build/rename.js",
-      "gitBlobSha": "f6a9ccdba42814d255d7d53e79807be9e10951dd"
+      "gitBlobSha": "5cde6ee7e41dc930e3fbc0fbe594196024e68d15"
     },
     {
       "path": "build/verify-package.js",

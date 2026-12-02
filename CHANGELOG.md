@@ -19,6 +19,10 @@ Notable changes to this template are recorded here. Entries are curated by maint
 - Moved development commands into `build/` alongside the build and release scripts. Existing npm commands keep their names.
 - Grouped the native socket service, registered handlers, and compatibility adapter under `src/scripts/socket/`. Add new remote operations in `handlers.js`.
 
+### Fixed
+
+- A freshly renamed module now passes formatting checks on its first build. The installed README links to the bundled development guide.
+
 ## [14.1.0] - 2026-11-20
 
 ### Added

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { EventEmitter } from "node:events";
+import { check, resolveConfig } from "prettier";
 import { cleanModuleDirectory, prepareModuleDirectory } from "../build/clean.js";
 import { createResourcesPlugin, runBuild, syncStaticResources, watchStaticResources } from "../build/build.js";
 import { PROJECT_ROOT, getModuleDirectory, readManifest } from "../build/config.js";
@@ -275,6 +276,28 @@ test("renaming updates only identity files and generated lock metadata with safe
   assert.equal(lock.packages[""].name, "new-module");
   assert.equal(lock.packages[""].version, "2.3.4-rc.1");
   assert.deepEqual(lock.packages["node_modules/unrelated"], { version: "1.0.0", description: "old-module" });
+});
+
+test("a fresh rename passes the project formatter without changing unrelated code", async (t) => {
+  const root = await fixture(t);
+  const title = 'A "quoted" title long enough to wrap across lines when the module identity changes';
+  await write(path.join(root, ".prettierrc.json"), JSON.stringify({ printWidth: 55, tabWidth: 2, semi: false }));
+  const constants = path.join(root, "src/scripts/constants.js");
+  const extra = "export const custom =   1; // Preserve unrelated user code.\n";
+  const source = await fs.readFile(constants, "utf8");
+  await fs.writeFile(constants, source.replaceAll(";\n", "\n") + extra);
+  const options = { projectRoot: root, id: "my-custom-module", title };
+  await renameModule(options);
+  for (const relative of ["src/module.json", "package.json", "src/scripts/constants.js"]) {
+    const file = path.join(root, relative);
+    let text = await fs.readFile(file, "utf8");
+    if (file === constants) {
+      assert.ok(text.endsWith(extra));
+      text = text.slice(0, -extra.length);
+    }
+    assert.ok(await check(text, { ...(await resolveConfig(file, { editorconfig: true })), filepath: file }), relative);
+  }
+  assert.deepEqual(await renameModule(options), []);
 });
 
 test("rename validation and dry run leave the project unchanged", async (t) => {
