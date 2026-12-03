@@ -6,6 +6,7 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ### Added
 
+- Show a read-only link to the module manifest's issue tracker in Foundry settings and the module settings window.
 - Generate declarations and a searchable TypeDoc reference from the annotated JavaScript sources. Validate a strict consumer before packaging.
 - Declare the Foundry 14 compatibility range and include the package metadata and resource lists in the starter manifest.
 - Added a [public API reference](wiki/api.md) for macros and module integrations.

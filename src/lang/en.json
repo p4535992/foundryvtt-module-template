@@ -1,6 +1,7 @@
 {
   "__MODULE_ID__": {
     "Settings": {
+      "ReportIssue": "Report an issue",
       "Debug": {
         "Name": "Enable debug logging",
         "Hint": "Write additional module messages to this browser's console. Foundry's global hook debugging is unchanged."

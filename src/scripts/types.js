@@ -85,7 +85,7 @@
 
 /**
  * Data consumed by the diagnostics template.
- * @typedef {{moduleTitle: string, version: string, icon: string, enabled: boolean, labels: Record<string, string>}} SettingsContext
+ * @typedef {{moduleTitle: string, version: string, icon: string, enabled: boolean, issueTrackerUrl: string | null, labels: Record<string, string>}} SettingsContext
  */
 
 /**

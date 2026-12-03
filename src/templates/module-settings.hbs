@@ -19,6 +19,10 @@
         {{localize labels.toggle}}
     </button>
 
+    {{#if issueTrackerUrl}}
+    <a href="{{ issueTrackerUrl }}" target="_blank" rel="noopener noreferrer">{{localize labels.reportIssue}}</a>
+    {{/if}}
+
     <footer class="module-settings__footer">
         <span>{{localize labels.note}}</span>
         <span>{{ version }}</span>

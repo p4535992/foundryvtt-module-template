@@ -7,7 +7,7 @@
 
 import { getModuleVersion, MODULE_ID, MODULE_PATH, MODULE_TITLE, translationKey } from "../constants.js";
 import { reportError } from "../logger.js";
-import { getDebugEnabled, setDebugEnabled } from "../settings.js";
+import { getDebugEnabled, getIssueTrackerUrl, setDebugEnabled } from "../settings.js";
 
 /** @type {{ApplicationV2: SettingsApplicationConstructor, HandlebarsApplicationMixin: (base: SettingsApplicationConstructor) => SettingsApplicationConstructor}} */
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -46,12 +46,14 @@ export class ModuleSettingsApplication extends HandlebarsApplicationMixin(Applic
       version: getModuleVersion(),
       icon: `${MODULE_PATH}/assets/module-icon.svg`,
       enabled,
+      issueTrackerUrl: getIssueTrackerUrl(),
       labels: {
         title: translationKey("Application.Title"),
         description: translationKey("Application.Description"),
         setting: translationKey("Application.DebugLabel"),
         status: translationKey(enabled ? "Application.Enabled" : "Application.Disabled"),
         toggle: translationKey(enabled ? "Application.DisableDebug" : "Application.EnableDebug"),
+        reportIssue: translationKey("Settings.ReportIssue"),
         note: translationKey("Application.Note"),
       },
     };

@@ -12,7 +12,44 @@ export const SETTING_KEYS = Object.freeze({
 });
 
 /**
- * Register the client debug-logging setting.
+ * Read the issue tracker from the installed module's manifest.
+ * @returns {string | null}
+ */
+export function getIssueTrackerUrl() {
+  const url = URL.parse(game.modules.get(MODULE_ID)?.bugs ?? "");
+  return url?.protocol === "https:" || url?.protocol === "http:" ? url.href : null;
+}
+
+/**
+ * Add a read-only link beside this module's registered settings.
+ * @param {unknown} _app
+ * @param {HTMLElement} element
+ * @returns {void}
+ */
+function addIssueTrackerLink(_app, element) {
+  const settings =
+    element.querySelector(`[name="${MODULE_ID}.${SETTING_KEYS.debug}"]`)?.closest(".form-group")?.parentElement ??
+    element.querySelector(`.tab[data-tab="${MODULE_ID}"]`);
+  if (!settings || settings.querySelector(`[id="${MODULE_ID}-issue-tracker"]`)) return;
+
+  const href = getIssueTrackerUrl();
+  if (!href) return;
+
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = game.i18n.localize(translationKey("Settings.ReportIssue"));
+
+  const row = document.createElement("div");
+  row.id = `${MODULE_ID}-issue-tracker`;
+  row.className = "form-group";
+  row.append(link);
+  settings.append(row);
+}
+
+/**
+ * Register the client debug setting and the issue tracker link.
  * @returns {void}
  */
 export function registerSettings() {
@@ -30,6 +67,7 @@ export function registerSettings() {
      */
     onChange: (debug) => configureLogging({ debug }),
   });
+  Hooks.on("renderSettingsConfig", addIssueTrackerLink);
 }
 
 /**

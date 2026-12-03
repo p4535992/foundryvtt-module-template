@@ -57,7 +57,11 @@ test("lifecycle exposes the public API and active socket after services are read
   globalThis.foundry = {
     applications: { handlebars: { loadTemplates: async (templates) => loadedTemplates.push(...templates) } },
   };
-  globalThis.Hooks = { callAll: (...args) => emitted.push(args) };
+  const renderHooks = new Map();
+  globalThis.Hooks = {
+    on: (name, handler) => renderHooks.set(name, handler),
+    callAll: (...args) => emitted.push(args),
+  };
   t.after(() => {
     moduleSocket.dispose();
     if (previousGame === undefined) delete globalThis.game;
@@ -75,6 +79,7 @@ test("lifecycle exposes the public API and active socket after services are read
   assert.equal(installedModule.api, moduleApi);
   assert.ok(installedModule.api instanceof ModuleApi);
   assert.equal(registered.length, 1);
+  assert.equal(typeof renderHooks.get("renderSettingsConfig"), "function");
   assert.deepEqual(reads, []);
   assert.equal(moduleApi.ready, false);
   assert.equal(moduleApi.socket.active, false);
@@ -245,7 +250,7 @@ test("the settings application manages the real client debug setting", async (t)
     applications: { api: { ApplicationV2, HandlebarsApplicationMixin: (Base) => class extends Base {} } },
   };
   globalThis.game = {
-    modules: new Map([[MODULE_ID, { version: "14.0.0" }]]),
+    modules: new Map([[MODULE_ID, { version: "14.0.0", bugs: "https://github.com/example/renamed-module/issues" }]]),
     settings: {
       get(namespace, key) {
         assert.equal(namespace, MODULE_ID);
@@ -272,6 +277,8 @@ test("the settings application manages the real client debug setting", async (t)
   assert.equal(context.inherited, true);
   assert.equal(context.moduleTitle, MODULE_TITLE);
   assert.equal(context.enabled, false);
+  assert.equal(context.issueTrackerUrl, "https://github.com/example/renamed-module/issues");
+  assert.equal(context.labels.reportIssue, translationKey("Settings.ReportIssue"));
   assert.equal(context.labels.toggle, translationKey("Application.EnableDebug"));
   assert.equal(ModuleSettingsApplication.DEFAULT_OPTIONS.id, `${MODULE_ID}-settings`);
   assert.equal(ModuleSettingsApplication.PARTS.content.template, `${MODULE_PATH}/templates/module-settings.hbs`);
@@ -284,6 +291,10 @@ test("the settings application manages the real client debug setting", async (t)
   assert.deepEqual(writes, [{ namespace: MODULE_ID, key: "debug", value: true }]);
   assert.deepEqual(renders, [{ force: false }]);
   const refreshed = await application._prepareContext({});
+  for (const bugs of [undefined, "invalid", "javascript:void(0)"]) {
+    globalThis.game.modules.get(MODULE_ID).bugs = bugs;
+    assert.equal((await application._prepareContext({})).issueTrackerUrl, null);
+  }
   assert.equal(refreshed.enabled, true);
   assert.equal(refreshed.labels.toggle, translationKey("Application.DisableDebug"));
 });
