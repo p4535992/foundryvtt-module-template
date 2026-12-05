@@ -14,6 +14,40 @@
 [![Vite](https://img.shields.io/badge/build-Vite-646cff)](https://vite.dev/guide/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+## Summary
+
+> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts). This repository is the JavaScript version.
+
+A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules. It combines a small Foundry lifecycle, a settings application, native Foundry 14 remote queries, optional libWrapper integration, development tools, and reproducible release packaging.
+
+The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and two-client runtime results on Foundry 14.371.
+
+## Features
+
+- JavaScript ES modules with Vite builds, watch mode, and a development proxy.
+- Three explicit identity files, with derived asset paths, translation namespaces, and style scoping.
+- `ModuleApi` with readiness, status, settings-window access, and a native `ModuleSocket` service.
+- A reusable `ModuleSettingsApplication` for the module's real client debug setting.
+- Named remote actions using Foundry 14 `CONFIG.queries`, `User.query`, and `User.queryMany`.
+- An opt-in `SocketlibProxy` for socketlib-style instance methods over the same native service.
+- Optional libWrapper integration with no registered wrappers in a fresh module.
+- Targeted renaming, safe Foundry linking, a launcher, and optional compendium tools.
+- Release assets named `module.json` and `module.zip`, with the module-id directory inside the archive.
+- Branch checks, verified release drafts from version tags, manual stable/prerelease publication on GitHub.
+- Versioned guides in `wiki/`, consistent formatting, and manual upstream source comparison.
+
+The template targets Foundry v14. Set `compatibility.verified` only after testing the derived module in an actual Foundry build. Automated source checks do not establish runtime compatibility.
+
+## How to use it and Documentation
+
+For the complete and most up-to-date guide, see the [official README on GitHub](https://github.com/p4535992/foundryvtt-module-template/blob/main/README.md).
+
+## API
+
+All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-module-template/blob/main/wiki/api/api.md).
+
+<!-- When creating a module from this template, replace the Summary, Features, and documentation URLs with those of your own module. Maintain its public API reference at wiki/api/api.md. -->
+
 ## Installation
 
 It's always easiest to install modules from the in game add-on browser.
@@ -30,30 +64,6 @@ To install this module manually:
 ### libWrapper
 
 This template supports [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) for wrapping Foundry core methods. Installing it is optional.
-
-## Overview
-
-> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts). This repository is the JavaScript version.
-
-A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules. It combines a small Foundry lifecycle, a settings application, native Foundry 14 remote queries, optional libWrapper integration, development tools, and reproducible release packaging.
-
-The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and two-client runtime results on Foundry 14.371.
-
-## What is included
-
-- JavaScript ES modules with Vite builds, watch mode, and a development proxy.
-- Three explicit identity files, with derived asset paths, translation namespaces, and style scoping.
-- `ModuleApi` with readiness, status, settings-window access, and a native `ModuleSocket` service.
-- A reusable `ModuleSettingsApplication` for the module's real client debug setting.
-- Named remote actions using Foundry 14 `CONFIG.queries`, `User.query`, and `User.queryMany`.
-- An opt-in `SocketlibProxy` for socketlib-style instance methods over the same native service.
-- Optional libWrapper integration with no registered wrappers in a fresh module.
-- Targeted renaming, safe Foundry linking, a launcher, and optional compendium tools.
-- Release assets named `module.json` and `module.zip`, with the module-id directory inside the archive.
-- Branch checks, verified release drafts from version tags, manual stable/prerelease publication on GitHub.
-- Versioned guides in `wiki/`, consistent formatting, and manual upstream source comparison.
-
-The template targets Foundry v14. Set `compatibility.verified` only after testing the derived module in an actual Foundry build. Automated source checks do not establish runtime compatibility.
 
 ## Requirements
 
@@ -157,7 +167,7 @@ Keep system-specific assumptions and third-party integrations in dedicated files
 
 ## Lifecycle and public API
 
-See the [module API reference](wiki/api.md) for public methods, readiness, and examples for macros and integrations. Keep that page up to date when your module exposes new functionality.
+See the [module API reference](wiki/api/api.md) for public methods, readiness, and examples for macros and integrations. Keep that page up to date when your module exposes new functionality.
 
 The public API is **`game.modules.get(MODULE_ID).api`**. In module source, import `MODULE_ID` from `src/scripts/constants.js`; in the browser console, use the id from your manifest.
 
