@@ -46,6 +46,10 @@ For the complete and most up-to-date guide, see the [official README on GitHub](
 
 All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-module-template/blob/main/wiki/api/api.md).
 
+## Issues
+
+Report bugs and feature requests in the [Foundry VTT Module Template issue tracker](https://github.com/p4535992/foundryvtt-module-template/issues).
+
 <!-- When creating a module from this template, replace the Summary, Features, and documentation URLs with those of your own module. Maintain its public API reference at wiki/api/api.md. -->
 
 ## Installation
