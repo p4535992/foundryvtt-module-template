@@ -159,6 +159,29 @@ vite.config.js                JavaScript Vite configuration
 
 `src/` contains the authored runtime and resources. The [development guide](wiki/development.md) lists the build commands and explains how to use them. The package declares `main: "module.js"`; Foundry loads the generated entry listed in `src/module.json.esmodules`.
 
+### Where to put media
+
+The image and sound folders use Moulinette's publisher and pack layout. Here, `<module-id>` is the `id` in `src/module.json`, and `shared` is the media collection. When starting a new module, rename the example folder under both `images/custom/` and `sounds/custom/` to your module ID before adding files.
+
+```text
+src/assets/
+|-- module-icon.svg  # Module icon
+|-- images/custom/<module-id>/shared/
+|   |-- actors/    # Portrait on an actor sheet (PC, NPC or creature)
+|   |-- tokens/    # Token image shown on the scene
+|   |-- maps/      # Scene background or battle map
+|   |-- tiles/     # Image placed as a tile, such as a rug or a roof
+|   |-- items/     # Item icons, including equipment and spells
+|   |-- cards/     # Card faces and backs
+|   `-- artwork/   # Journal illustrations, handouts and adventure covers
+`-- sounds/custom/<module-id>/shared/
+    |-- ambience/  # Looping background audio, such as rain
+    |-- effects/   # One-shot sounds, such as a bell
+    `-- music/     # Music tracks
+```
+
+For example, put a guard's sheet portrait in `actors/guard.webp` and its map token in `tokens/guard.webp`. Set the first on the actor sheet and the second on the actor's **Prototype Token**. With the module ID `atlas-library`, the installed token path is `modules/atlas-library/assets/images/custom/atlas-library/shared/tokens/guard.webp`.
+
 ### Where new functionality belongs
 
 Keep lifecycle handlers short. They register or start components; the actual behavior belongs in the component that owns it.
