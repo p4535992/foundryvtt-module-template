@@ -180,7 +180,18 @@ src/assets/
     `-- music/     # Music tracks
 ```
 
-For example, put a guard's sheet portrait in `actors/guard.webp` and its map token in `tokens/guard.webp`. Set the first on the actor sheet and the second on the actor's **Prototype Token**. With the module ID `atlas-library`, the installed token path is `modules/atlas-library/assets/images/custom/atlas-library/shared/tokens/guard.webp`.
+#### Portrait and token filenames
+
+Use the same base name for an actor's portrait and map token. Keep each image in its role folder and add the role suffix immediately before the extension. Prefer `_PRT` for portraits and `_TKN` for tokens, following the Token Variant Art examples `Dragon_PRT.png` and `Dragon_TKN.png`.
+
+| Foundry image         | Preferred filename             | Alternative filename              |
+| --------------------- | ------------------------------ | --------------------------------- |
+| Actor sheet portrait  | `actors/harbor-guard_PRT.webp` | `actors/harbor-guard_Avatar.webp` |
+| Prototype Token image | `tokens/harbor-guard_TKN.webp` | `tokens/harbor-guard_Token.webp`  |
+
+If you use Token Variant Art, configure its **Portrait** and **Token** search filters to match the suffixes you use. For example, include `_PRT` in portrait searches and `_TKN` in token searches. [Token Variant Art search filters](https://github.com/Aedif/TokenVariants/wiki/Search-Filters)
+
+With the module ID `atlas-library`, the installed token path is `modules/atlas-library/assets/images/custom/atlas-library/shared/tokens/harbor-guard_TKN.webp`.
 
 ### Where new functionality belongs
 
