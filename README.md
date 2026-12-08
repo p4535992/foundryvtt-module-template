@@ -358,6 +358,8 @@ The workflow checks and packages the exact selected commit before creating its t
 
 Stable publication must advance the latest stable version. Prereleases are explicitly marked on GitHub and do not replace the stable update feed.
 
+The **Check release notes in CHANGELOG.md** step runs before dependency installation. If it fails, open the run summary for the expected heading. For a manual release, commit the corrected notes and start a new run from that branch. Retrying the old run uses its original commit.
+
 Pushing an unprefixed version tag (for example, `14.1.1`) runs the same checks and prepares a draft with both verified assets. Review and publish the draft on GitHub, or use the manual workflow for that same commit and version.
 
 After publishing a stable GitHub release, submit its tagged manifest to the Foundry package directory and share the release on Discord manually if desired.

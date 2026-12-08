@@ -4,8 +4,11 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+## [14.1.2] - 2026-12-08
+
 ### Added
 
+- The release workflow checks the requested changelog entry before installing dependencies and shows how to fix invalid or missing notes in the run summary.
 - Added example image and sound folders under `src/assets/` and a media directory tree in the README.
 - Show a read-only link to the module manifest's issue tracker in Foundry settings and the module settings window.
 - Generate declarations and a searchable TypeDoc reference from the annotated JavaScript sources. Validate a strict consumer before packaging.
