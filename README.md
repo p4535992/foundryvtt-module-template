@@ -162,6 +162,13 @@ vite.config.js                JavaScript Vite configuration
 
 `src/` contains the authored runtime and resources. The [development guide](wiki/development.md) lists the build commands and explains how to use them. The package declares `main: "module.js"`; Foundry loads the generated entry listed in `src/module.json.esmodules`.
 
+### Filename guidelines
+
+These conventions apply to files under `src/`.
+
+- **Source files** use lowercase letters and hyphens between words, as in `settings-reset.js`.
+- **Images, video, audio and other assets** should have filenames without whitespace. When an asset naming convention calls for it, replace spaces with underscores, as in `tavern_ambience.ogg`. Keep role suffixes such as `_PRT` and `_TKN`.
+
 ### Where to put media
 
 The image and sound folders use Moulinette's publisher and pack layout. Here, `<module-id>` is the `id` in `src/module.json`, and `shared` is the media collection. When starting a new module, rename the example folder under both `images/custom/` and `sounds/custom/` to your module ID before adding files.
