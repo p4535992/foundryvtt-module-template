@@ -4,6 +4,7 @@
  */
 
 import { MODULE_ID, translationKey } from "./constants.js";
+import { registerResetMenu } from "./settings-reset.js";
 import { configureLogging } from "./logger.js";
 
 /** Module-scoped settings keys for diagnostics. */
@@ -67,6 +68,7 @@ export function registerSettings() {
      */
     onChange: (debug) => configureLogging({ debug }),
   });
+  registerResetMenu();
   Hooks.on("renderSettingsConfig", addIssueTrackerLink);
 }
 

@@ -5,6 +5,13 @@
       "Debug": {
         "Name": "Enable debug logging",
         "Hint": "Write additional module messages to this browser's console. Foundry's global hook debugging is unchanged."
+      },
+      "Reset": {
+        "Name": "Restore defaults",
+        "Label": "Reset settings to default",
+        "Confirm": "Reset settings",
+        "Cancel": "Cancel",
+        "Prompt": "Restore this module’s visible settings to their defaults? World settings affect everyone. Personal settings apply to your user or browser. Save other pending edits before continuing."
       }
     },
     "Application": {

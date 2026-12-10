@@ -42,6 +42,11 @@ test("lifecycle exposes the public API and active socket after services are read
     user,
     users: new Map([[user.id, user]]),
     settings: {
+      registerMenu(namespace, key) {
+        assert.equal(phase, "init");
+        assert.equal(namespace, MODULE_ID);
+        assert.equal(key, "resetDefaults");
+      },
       register(namespace, key) {
         assert.equal(phase, "init");
         registered.push({ namespace, key });
@@ -55,7 +60,10 @@ test("lifecycle exposes the public API and active socket after services are read
   };
   globalThis.CONFIG = { queries: {} };
   globalThis.foundry = {
-    applications: { handlebars: { loadTemplates: async (templates) => loadedTemplates.push(...templates) } },
+    applications: {
+      api: { DialogV2: class {} },
+      handlebars: { loadTemplates: async (templates) => loadedTemplates.push(...templates) },
+    },
   };
   const renderHooks = new Map();
   globalThis.Hooks = {

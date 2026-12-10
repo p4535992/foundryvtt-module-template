@@ -25,6 +25,7 @@ The current module and package version is **14.1.1**, targeting Foundry VTT 14. 
 - JavaScript ES modules with Vite builds, watch mode, and a development proxy.
 - Three explicit identity files, with derived asset paths, translation namespaces, and style scoping.
 - `ModuleApi` with readiness, status, settings-window access, and a native `ModuleSocket` service.
+- A GM can choose **Reset settings to default** in **Configure Settings → your module**. After confirmation, Foundry restores this module’s visible world settings and the current user’s personal settings. New settings registered with `config: true` are included automatically.
 - A reusable `ModuleSettingsApplication` for the module's real client debug setting.
 - Named remote actions using Foundry 14 `CONFIG.queries`, `User.query`, and `User.queryMany`.
 - An opt-in `SocketlibProxy` for socketlib-style instance methods over the same native service.
