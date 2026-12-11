@@ -8,7 +8,6 @@
 ![GitHub all releases](https://img.shields.io/github/downloads/p4535992/foundryvtt-module-template/total?style=for-the-badge)
 
 [![JavaScript](https://img.shields.io/badge/source-JavaScript-f7df1e)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14_target-orange)](https://foundryvtt.com/api/v14/)
 [![Vite](https://img.shields.io/badge/build-Vite-646cff)](https://vite.dev/guide/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -17,8 +16,6 @@
 > **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts). This repository is the JavaScript version.
 
 A reusable **JavaScript + Vite** foundation for Foundry Virtual Tabletop modules. It combines a small Foundry lifecycle, a settings application, native Foundry 14 remote queries, optional libWrapper integration, development tools, and reproducible release packaging.
-
-The current module and package version is **14.1.1**, targeting Foundry VTT 14. See [verification](wiki/verification.md) for the automated checks and two-client runtime results on Foundry 14.371.
 
 ## Features
 
@@ -35,7 +32,7 @@ The current module and package version is **14.1.1**, targeting Foundry VTT 14. 
 - Branch checks, verified release drafts from version tags, manual stable/prerelease publication on GitHub.
 - Versioned guides in `wiki/`, consistent formatting, and manual upstream source comparison.
 
-The template targets Foundry v14. Set `compatibility.verified` only after testing the derived module in an actual Foundry build. Automated source checks do not establish runtime compatibility.
+Set `compatibility.verified` in the [module manifest](src/module.json) after testing the derived module in that Foundry build. See the [verification guide](wiki/verification.md) for the automated checks and two-client test results.
 
 ## How to use it and Documentation
 
@@ -72,7 +69,7 @@ This template supports [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) 
 
 - Node.js 24. The template tools require 24.14.1 or later. To launch the Foundry 14.371 Node distribution, use 24.22.3 or later on the Node 24 line selected by `.nvmrc`.
 - npm and the committed `package-lock.json` for reproducible installs.
-- A separately installed, licensed Foundry VTT v14 for runtime development and smoke testing.
+- A separate, licensed Foundry VTT installation for runtime development and smoke testing.
 
 Foundry runs the generated JavaScript. Node, Vite, Sass, and linting tools are development dependencies.
 
@@ -409,7 +406,7 @@ Keep the lockfile and workflow action pins aligned with reviewed revisions. When
 
 Run `npm run check` before a release. The behavioral tests cover initialization, optional wrapping, safe local tooling, release manifests, archive layout, and packaging failures.
 
-Build-time checks do not replace a Foundry runtime check. Test the module in a clean v14 world, open and close the settings window repeatedly, exercise its settings, check localization and console errors, and verify the installed ZIP rather than only the source tree. Add multiplayer and permission tests when a feature starts modifying shared documents.
+Build-time checks do not replace a Foundry runtime check. Test the module in a clean world on the Foundry version you intend to verify, open and close the settings window repeatedly, exercise its settings, check localization and console errors, and verify the installed ZIP rather than only the source tree. Add multiplayer and permission tests when a feature starts modifying shared documents.
 
 ## License
 
