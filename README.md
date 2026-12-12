@@ -44,7 +44,9 @@ All information about the API can be found here: [API](https://github.com/p45359
 
 ## Issues
 
-Report bugs and feature requests in the [Foundry VTT Module Template issue tracker](https://github.com/p4535992/foundryvtt-module-template/issues).
+To report a bug or request a feature, visit the project’s [GitHub Issues page](https://github.com/p4535992/foundryvtt-module-template/issues) and search for similar issues. If you don’t find a match, select **New issue**.
+
+<!-- When creating a module from this template, update the Issues link to point to your own repository. -->
 
 <!-- When creating a module from this template, replace the Summary, Features, and documentation URLs with those of your own module. Maintain its public API reference at wiki/api/api.md. -->
 
