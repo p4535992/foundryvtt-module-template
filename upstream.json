@@ -82,11 +82,11 @@
     },
     {
       "path": "package-lock.json",
-      "gitBlobSha": "21b8e67071cfb922f30b0f97befe3ac15638232b"
+      "gitBlobSha": "65d621044e20c3b2c1aabaf85c116a50b1dafc84"
     },
     {
       "path": "package.json",
-      "gitBlobSha": "a3baebeac6794efd3ce220b4ab37cd60d53bf7ae"
+      "gitBlobSha": "78685f50edd5210bd204e9ceda099373fa41824f"
     },
     {
       "path": "src/lang/en.json",
@@ -98,7 +98,7 @@
     },
     {
       "path": "src/module.json",
-      "gitBlobSha": "8d858e5241dad448a87d003f3b008aae69f4b489"
+      "gitBlobSha": "06783bed4a155311f1c9507bd9e8a7a07bb943cb"
     },
     {
       "path": "src/scripts/api.js",
@@ -110,7 +110,7 @@
     },
     {
       "path": "src/scripts/constants.js",
-      "gitBlobSha": "32b1f301c01ccf6a855f6b8518566394b4007477"
+      "gitBlobSha": "f127cf3f6c36d256b70b813d91f8032fe5e4f6ae"
     },
     {
       "path": "src/scripts/handlebars-helpers.js",

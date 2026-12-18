@@ -4,12 +4,16 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+## [14.1.3] - 2026-12-18
+
 ### Added
 
 - GMs can restore the module’s visible settings to their registered defaults from Configure Settings after confirming the reset.
 
 ### Changed
 
+- The check and release workflows use Node.js 24.24.0 and npm 11.21.3 for reproducible installs from the committed lockfile.
+- The README links directly to the other two module templates.
 - Translation JSON files now use the current manifest ID as their only root key. The build validates and copies them unchanged.
 
 ### Removed
