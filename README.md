@@ -20,7 +20,11 @@ Follow wiki/development.md#readme-guidelines for all projects based on this temp
 
 Use this JavaScript template to create a module for Foundry VTT 14. It includes a working settings window, a public API for macros and integrations, and support for communication between players and the GM.
 
-> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts). This repository is the JavaScript version.
+> **Working in TypeScript?** Use the [TypeScript template](https://github.com/p4535992/foundryvtt-module-template-ts).
+>
+> **Working with Svelte?** Use the [Svelte template](https://github.com/p4535992/foundryvtt-module-template-svelte).
+>
+> This repository is the **JavaScript** version.
 
 [Create your module](wiki/development.md#create-your-module) · [Browse the guides](wiki/README.md) · [Explore the API](wiki/api/api.md)
 
