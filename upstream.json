@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "p4535992/foundryvtt-module-template",
   "ref": "main",
-  "reviewedOn": "2026-12-02",
+  "reviewedOn": "2026-12-18",
   "files": [
     {
       "path": ".github/workflows/release.yml",
@@ -18,7 +18,7 @@
     },
     {
       "path": "build/build.js",
-      "gitBlobSha": "c5c279f13499a5bb2c8a8f27d05e1a350aa63c51"
+      "gitBlobSha": "13a551ac9a3e08b9109178ce9297263b29e67875"
     },
     {
       "path": "build/check-dist.js",
@@ -26,7 +26,7 @@
     },
     {
       "path": "build/check-source.js",
-      "gitBlobSha": "c0b5516c5265d54f77f62798a6543f3ed38125d6"
+      "gitBlobSha": "17ffe66381c651d16fae803c72d5313b1a72fa10"
     },
     {
       "path": "build/clean.js",
@@ -42,7 +42,7 @@
     },
     {
       "path": "build/identity.js",
-      "gitBlobSha": "b66e338c543b5c92807363fc9f8b59d56174dcdc"
+      "gitBlobSha": "57d0a5b2e9beee3b8621e8081348c3b8d78bdf25"
     },
     {
       "path": "build/link.js",
@@ -61,16 +61,12 @@
       "gitBlobSha": "e63dbec1d126e88a99bb5d7c5dc426e6093ab75d"
     },
     {
-      "path": "build/rename.js",
-      "gitBlobSha": "797c79a9b6e0cd2af21e830b40e2925df5723c24"
-    },
-    {
       "path": "build/types.js",
-      "gitBlobSha": "0daa3400d2bf9ab87177e797eac0e73ff7a6d33e"
+      "gitBlobSha": "5e599adcf16e014dc951027b718e2b939413fb58"
     },
     {
       "path": "build/verify-package.js",
-      "gitBlobSha": "aa558bdfba23d13257c3d9f5eadb302c47fa9ce7"
+      "gitBlobSha": "3f00ad1b25c82507e660a23ac3b5c474543c0d69"
     },
     {
       "path": "foundryconfig.example.json",
@@ -90,7 +86,11 @@
     },
     {
       "path": "package.json",
-      "gitBlobSha": "487657c90ff5b1cda43c3b41d05b2e185599b816"
+      "gitBlobSha": "86cb12abc44935716c3d81cb5eb016d649c0bf1c"
+    },
+    {
+      "path": "src/lang/en.json",
+      "gitBlobSha": "3db01f886ef35264ec46960b7fefcb0525b771d5"
     },
     {
       "path": "src/module.js",
@@ -186,7 +186,7 @@
     },
     {
       "path": "wiki/development.md",
-      "gitBlobSha": "7e80753f2a1173126d2759e17dc7b2631e85cc0e"
+      "gitBlobSha": "f5eee5e3b25dd92b0f773291dc6dc84440d19314"
     },
     {
       "path": "wiki/socketlib-migration.md",
@@ -241,8 +241,8 @@
       ]
     },
     {
-      "localPaths": ["build/identity.js", "build/rename.js"],
-      "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
+      "localPaths": ["build/identity.js", "build/verify-package.js", "src/lang/en.json"],
+      "decision": "Check manifest, package and constants together. Require each translation file to use the manifest ID as its sole root key and copy it without substitutions."
     },
     {
       "localPaths": ["src/scripts/socket/socketlib-proxy.js", "wiki/socketlib-migration.md"],

@@ -6,12 +6,12 @@ Version 14.1.0 adds the ModuleApi readiness and settings contract, explicit iden
 
 The validation gates for this release include:
 
-- ESLint for JavaScript and a source-contract check for JSON, the three identity files, literal constants, version equality, and the placeholder translation layout.
+- ESLint for JavaScript and a source-contract check for JSON, the three identity files, literal constants, version equality, and the manifest ID at the root of every translation file.
 - Prettier formatting checks using the repository's configuration.
-- Behavioral tests with the built-in Node test runner for API readiness, native query registration, caller authorization, per-user results, guarded socket alias serialization, and targeted identity changes.
+- Behavioral tests with the built-in Node test runner for API readiness, native query registration, caller authorization, per-user results, guarded socket alias serialization, and manual identity changes.
 - Compatibility-proxy tests for instance-method signatures, handler registration and ownership, variadic arguments, return values, recipient selection, and background broadcast errors.
 - Release tests for tag creation, stable and prerelease policies, interrupted uploads, draft recovery, and publication guards.
-- A production Vite build and distribution validation, including structural language namespaces, injected Sass identity, and reusable settings resources.
+- A production Vite build and distribution validation, including byte-for-byte translation copies, injected Sass identity, and reusable settings resources.
 - An isolated release build, exact-tag manifest validation, ZIP layout and checksum checks, and byte-for-byte comparison of both manifest copies.
 
 Publication uses the explicit version entered in the Create Release workflow and requires its exact dated changelog entry. Source manifest, package, and literal MODULE_VERSION remain synchronized for development builds; release packaging stamps the selected version only into generated artifacts. Tags use strict, unprefixed SemVer. The stable channel rejects prerelease suffixes; the prerelease channel requires one.

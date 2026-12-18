@@ -6,7 +6,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { PROJECT_ROOT, isMain, reportError } from "./config.js";
-import { renderLanguageSource, validateProjectIdentity } from "./identity.js";
+import { parseLanguageFile } from "./verify-package.js";
+import { validateProjectIdentity } from "./identity.js";
 
 /**
  * Collect source files recursively for validation.
@@ -99,9 +100,17 @@ export async function checkSource({ projectRoot = PROJECT_ROOT } = {}) {
     }
   }
   const jsonFiles = [...existingRootFiles, ...sourceFiles.filter((file) => file.endsWith(".json"))];
+  const languagePaths = new Set();
   for (const file of jsonFiles) {
+    const relative = path.relative(sourceRoot, file).split(path.sep).join("/");
+    const source = await fs.readFile(file, "utf8");
+    if (relative.startsWith("lang/")) {
+      validateTranslations(parseLanguageFile(source, manifest.id, relative), relative);
+      languagePaths.add(relative);
+      continue;
+    }
     try {
-      JSON.parse(await fs.readFile(file, "utf8"));
+      JSON.parse(source);
     } catch (error) {
       throw new Error(`Invalid JSON in ${path.relative(projectRoot, file)}: ${error.message}`, { cause: error });
     }
@@ -123,10 +132,7 @@ export async function checkSource({ projectRoot = PROJECT_ROOT } = {}) {
       isRelativePath(language.path) && language.path.startsWith("lang/"),
       "Translation paths must be relative paths under lang/.",
     );
-    const bytes = await fs.readFile(path.join(sourceRoot, language.path));
-    const translations = JSON.parse(bytes.toString("utf8"));
-    renderLanguageSource(bytes, { moduleId: manifest.id, filename: language.path });
-    validateTranslations(translations, language.path);
+    requireCondition(languagePaths.has(language.path), `Missing translation JSON file: ${language.path}`);
   }
   requireCondition(languageCodes.has("en"), "The template must include its English source language.");
 

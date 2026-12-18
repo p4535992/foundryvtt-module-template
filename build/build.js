@@ -10,7 +10,9 @@ import { watch } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
-import { renderLanguageSource, validateProjectIdentity } from "./identity.js";
+import { parseLanguageFile } from "./verify-package.js";
+import { validateProjectIdentity } from "./identity.js";
+import { checkSource } from "./check-source.js";
 import { cleanModuleDirectory, prepareModuleDirectory } from "./clean.js";
 
 /** Asset directories synchronized alongside the runtime bundle. */
@@ -67,7 +69,7 @@ async function copyTree(source, destination, readBytes) {
 }
 
 /**
- * Read a static asset and expand the module namespace for translations.
+ * Validate translation roots and return the original static file bytes.
  * @param {string} file
  * @param {{sourceRoot?: string, moduleId?: string}} [options]
  * @returns {Promise<Buffer>}
@@ -75,9 +77,10 @@ async function copyTree(source, destination, readBytes) {
 export async function readStaticResource(file, { sourceRoot = path.join(PROJECT_ROOT, "src"), moduleId } = {}) {
   const bytes = await fs.readFile(file);
   const relative = path.relative(sourceRoot, file).split(path.sep).join("/");
-  return relative.startsWith("lang/") && relative.endsWith(".json")
-    ? renderLanguageSource(bytes, { moduleId, filename: relative })
-    : bytes;
+  if (relative.startsWith("lang/") && relative.endsWith(".json")) {
+    parseLanguageFile(bytes.toString("utf8"), moduleId, relative);
+  }
+  return bytes;
 }
 
 /**
@@ -297,7 +300,7 @@ export async function runBuild({
   watchMode = false,
 } = {}) {
   if (!BUILD_MODES.has(mode)) throw new Error(`Unsupported build mode: ${mode}`);
-  await validateProjectIdentity({ projectRoot });
+  await checkSource({ projectRoot });
   // Import dependencies before cleaning a working build so a missing install is harmless.
   const [{ build }, { createModuleConfig }] = await Promise.all([import("vite"), import("../vite.config.js")]);
   await cleanModuleDirectory({ projectRoot, outRoot, preservePacks: true });

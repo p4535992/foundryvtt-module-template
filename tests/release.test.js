@@ -55,7 +55,7 @@ function fixture(t, version = TAG) {
     "module.json": JSON.stringify(manifest, null, 2) + "\n",
     "module.js": "export const example = true;\n",
     "styles/module.css": ".example-module { display: block; }\n",
-    "lang/en.json": JSON.stringify({ EXAMPLE: { Title: "Example" } }) + "\n",
+    "lang/en.json": JSON.stringify({ [manifest.id]: { Title: "Example" } }) + "\n",
     "templates/example.hbs": "<p>{{title}}</p>\n",
     "assets/example.svg": '<svg xmlns="http://www.w3.org/2000/svg"/>\n',
     "README.md": "# Example Module\n",
@@ -299,6 +299,8 @@ test("compiled packs are required when declared", (t) => {
 test("invalid language JSON and traversal paths fail validation", (t) => {
   const input = fixture(t);
   const files = collectModuleFiles(input.moduleDirectory);
+  files.set("lang/en.json", Buffer.from('{"wrong-module":{}}'));
+  assert.throws(() => verifyModuleFiles(files), /lang\/en.json.*example-module/u);
   files.set("lang/en.json", Buffer.from("{ invalid"));
   assert.throws(() => verifyModuleFiles(files), /Invalid language JSON/u);
   input.manifest.esmodules = ["../module.js"];

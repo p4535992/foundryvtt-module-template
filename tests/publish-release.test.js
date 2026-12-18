@@ -39,7 +39,7 @@ function artifactFixture(t, version = VERSION) {
     "module.json": JSON.stringify(manifest),
     "module.js": "export const fixture = true;\n",
     "styles/module.css": ".publication-fixture { display: block; }\n",
-    "lang/en.json": "{}\n",
+    "lang/en.json": JSON.stringify({ [manifest.id]: {} }) + "\n",
     "README.md": "# Publication Fixture\n",
     "CHANGELOG.md": `# Changelog\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the publication fixture.\n`,
     LICENSE: "MIT License\n",

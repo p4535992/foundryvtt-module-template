@@ -7,19 +7,32 @@ rules and additional lint plugins are not dependencies of this starter.
 
 ## Module identity
 
-Only three authored files need manual identity changes:
+When creating a module, edit these files together.
 
 | File                       | Required identity values                                                                                        |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `src/module.json`          | `id`, `title`, and `version`, plus module authors and project URLs                                              |
 | `package.json`             | `name` matching the module id and `version` matching the manifest, plus package authors and repository metadata |
 | `src/scripts/constants.js` | Explicit exported string literals `MODULE_ID`, `MODULE_TITLE`, and `MODULE_VERSION` matching the manifest       |
+| `src/lang/*.json`          | One root key equal to the exact `id` from `src/module.json` in every language                                   |
 
 Keep versions as strict unprefixed SemVer, such as `14.0.0` or `14.0.1-rc.1`. Runtime code imports the constants; build and source checks validate their equality with the JSON metadata. Derived paths, query names, and localization keys must not introduce another hard-coded module identity.
 
-`npm run rename-module` updates those three files and the generated lockfile root metadata. It supports `--id`, `--title`, `--version`, `--description`, `--repository`, and `--dry-run`. It does not rewrite unrelated source or historical documentation. When editing by hand, regenerate `package-lock.json` after changing package metadata.
+For example, if the manifest sets `"id": "my-module"`, each language file has this structure.
 
-Source translation JSON uses `__MODULE_ID__` as its root key. `build/identity.js` transforms that root structurally for builds, watch synchronization, and hot responses. Translation text remains authored text. Sass receives `$module-id` from Vite; the source selector `.#{$module-id}` scopes generic `.module-settings` styles. Neither mechanism requires renaming templates or application classes.
+```json
+{
+    "my-module": {
+        "Application": {
+            "Title": "Module settings"
+        }
+    }
+}
+```
+
+Keep each language’s existing keys and translated text when updating the root. Build, watch and hot mode validate the root and preserve the original file bytes. Sass receives the module ID from Vite as `$module-id`.
+
+After editing package metadata, run `npm install --package-lock-only` to refresh `package-lock.json`. Check the result with `npm run check`.
 
 The package entry is `main: "module.js"`, and package license metadata is `"SEE LICENSE IN LICENSE"`. Foundry loads the entry listed in `esmodules`. The distribution includes the [project license](../LICENSE) and the [license notices in the README](../README.md#license).
 

@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "foundryvtt-module-template": {
     "Settings": {
       "ReportIssue": "Report an issue",
       "Debug": {

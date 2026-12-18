@@ -21,8 +21,8 @@ Keep the actual release history in [CHANGELOG.md](../CHANGELOG.md). Link to more
 Create a repository from the template and clone it outside Foundry’s data directory. Use a licensed Foundry installation with a separate test world. The template tools require Node.js 24.14.1 or later on the 24.x line. For the Foundry 14.371 Node distribution, use 24.22.3 or later on that line.
 
 1. Install the locked dependencies as described in [Local setup](#local-setup).
-2. [Rename the template copy](#rename-a-template-copy) before building. Review the author, compatibility and repository metadata in the manifest and package. If you edit them manually, regenerate the lockfile.
-3. Adapt the README using the [README guidelines](#readme-guidelines). The rename tool leaves documentation untouched.
+2. [Set the module identity](#set-the-module-identity) before building. Review the author, compatibility and repository metadata in the manifest and package.
+3. Adapt the README using the [README guidelines](#readme-guidelines).
 4. Configure the [Foundry launcher](configuration.md), build and link the module, then enable it in your test world.
 
 To open the settings window in the browser console, substitute your module ID in this example.
@@ -73,20 +73,13 @@ The first command builds the module. The second links `dist/<module-id>` into `D
 
 On Windows, the link command creates a directory junction. Running it again with the same target is harmless. It refuses to replace a real directory or silently repoint an existing link.
 
-## Rename a template copy
+## Set the module identity
 
-Preview the changes with `--dry-run` before applying them.
-
-```sh
-npm run rename-module -- --id my-module --title "My Module" --version 14.0.0 --description "My Foundry module." --repository example/my-module --dry-run
-npm run rename-module -- --id my-module --title "My Module" --version 14.0.0 --description "My Foundry module." --repository example/my-module
-```
-
-The module id must match the package name and `MODULE_ID`. The title must match `MODULE_TITLE`. The module id must begin with a lowercase letter and use lowercase letters, numbers, and hyphens. `--repository` accepts `owner/repository` or a GitHub HTTPS URL. If omitted, existing repository URLs are retained.
-
-The command targets exactly `src/module.json`, `package.json`, and `src/scripts/constants.js`, plus generated name/version/license metadata at the root of `package-lock.json`. `--version` synchronizes the three versions and version-specific release URLs. Each identity constant must have exactly one exported string-literal declaration; computed or missing declarations fail before files are written.
-
-Repository metadata changes only when `--repository` is supplied. The command preserves documentation, changelog history, upstream provenance, language source, styles, binary assets, pack data, and unrelated code. Language namespaces and CSS scoping follow the identity through the build. Review the three authored files and generated lock metadata, rebuild, and create the link for the new id. A release also needs its own manually curated changelog entry.
+1. Set the ID, title, version, authors and project URLs in `src/module.json`. Start the ID with a lowercase letter and use only lowercase letters, digits and hyphens.
+2. Match the package name and version in `package.json` and update its repository metadata.
+3. Set `MODULE_ID`, `MODULE_TITLE` and `MODULE_VERSION` in `src/scripts/constants.js` to the corresponding manifest values.
+4. Set the single root key in every JSON file under `src/lang/` to that same ID. See the [translation example](configuration.md#module-identity).
+5. Run `npm install --package-lock-only` to refresh the lockfile, then `npm run check`. If the ID changed, stop any running watcher and link the new build before restarting it.
 
 ## Manifest defaults
 
@@ -111,7 +104,7 @@ Keep `esmodules` pointed at the bundled entry point. Empty `scripts`, `packs`, `
 | `build/`                 | Development commands, Vite builds, and release packaging | Excluded from the module                          |
 | `wiki/`                  | Development and runtime documentation                    | `dist/<module-id>/wiki/`                          |
 
-The build copies static resources explicitly. It transforms the `__MODULE_ID__` language root structurally and shares that transformation with watch mode and the hot proxy; it does not perform text replacement inside translation values. Vite injects the validated module id as Sass `$module-id`. It does not expose the whole `src` directory as a public directory, and it does not copy JavaScript sources or pack source JSON into the distribution. README, CHANGELOG, and license notices are included.
+The build copies static resources explicitly. Build, watch and hot mode check each translation root against the manifest and use the exact source bytes. Vite injects the validated module id as Sass `$module-id`. It does not expose the whole `src` directory as a public directory, and it does not copy JavaScript sources or pack source JSON into the distribution. README, CHANGELOG, and license notices are included.
 
 Assets imported through JavaScript or styles are emitted under `scripts/generated-assets/`. This separate namespace keeps Vite-generated files safe when the static `assets/` directory is synchronized.
 
@@ -124,7 +117,7 @@ src/
   module.json                 Package metadata and module identity
   module.js                   Styles and lifecycle entry point
   lang/
-    en.json                   English strings under __MODULE_ID__
+    en.json                   English strings under the current module ID
   styles/
     module.scss               Sass styles with injected $module-id
   templates/
@@ -292,7 +285,6 @@ Use the [build modes](#build-modes) guide for watch and hot reload behavior. The
 | `npm run foundry -- --version 14`                                 | Launch a configured Foundry installation.                               |
 | `npm run pack`                                                    | Build declared compendiums from source data.                            |
 | `npm run unpack`                                                  | Extract declared compendiums back into editable source data.            |
-| `npm run rename-module -- --help`                                 | Show the identity-change options.                                       |
 | `npm run lint`                                                    | Check JavaScript and JSON/source conventions.                           |
 | `npm run format:check`                                            | Check formatting without changing files.                                |
 | `npm run format`                                                  | Format project text files.                                              |
@@ -393,7 +385,7 @@ Document JavaScript APIs with typed JSDoc. Use `@import` for type-only dependenc
 npm run check
 ```
 
-Install the locked dependencies with `npm ci` before running the checks. When packs are declared, `npm run check` compiles them from `packs-src/` in a temporary directory and verifies them together with the production build. Use `npm run verify:package` to validate the actual contents of an already built and packed installation. They exercise rename behavior with binary assets, cleanup ownership, symlink safety, resource watching, argument handling, and pack path/overwrite checks. Runtime tests verify module behavior using controlled Foundry substitutes. They do not replace a real Foundry smoke test.
+Install the locked dependencies with `npm ci` before running the checks. When packs are declared, `npm run check` compiles them from `packs-src/` in a temporary directory and verifies them together with the production build. Use `npm run verify:package` to validate the actual contents of an already built and packed installation. The tests cover translation roots, exact file copies, cleanup ownership, symlink safety, resource watching, argument handling, and pack path/overwrite checks. Runtime tests verify module behavior using controlled Foundry substitutes. They do not replace a real Foundry smoke test.
 
 After dependencies are installed, verify that both development and production builds contain every manifest resource. In Foundry 14, open the settings application, change the client debug setting, reload, and repeat as a player. Verify the API and socket paths, caller policies, per-user results, and runtime manifest serialization described in the runtime guide. Check that repeated open/close cycles do not add duplicate listeners. For hot mode, test a CSS change and a JavaScript change separately. If adding packs, perform a real CLI pack/unpack round trip with stable document ids before releasing content.
 
