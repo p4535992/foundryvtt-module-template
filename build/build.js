@@ -10,7 +10,7 @@ import { watch } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { PROJECT_ROOT, getModuleDirectory, isMain, readManifest, reportError } from "./config.js";
-import { parseLanguageFile } from "./verify-package.js";
+import { EXCLUDED_DIRECTORIES, parseLanguageFile } from "./verify-package.js";
 import { validateProjectIdentity } from "./identity.js";
 import { checkSource } from "./check-source.js";
 import { cleanModuleDirectory, prepareModuleDirectory } from "./clean.js";
@@ -60,7 +60,7 @@ async function copyTree(source, destination, readBytes) {
   if (!sourceStat.isDirectory()) throw new Error(`Unsupported static resource: ${source}`);
   if (destinationStat?.isFile()) await fs.rm(destination);
   await fs.mkdir(destination, { recursive: true });
-  const names = (await fs.readdir(source)).filter((name) => !name.startsWith("."));
+  const names = (await fs.readdir(source)).filter((name) => !name.startsWith(".") && !EXCLUDED_DIRECTORIES.has(name));
   const wanted = new Set(names);
   for (const existing of await fs.readdir(destination)) {
     if (!wanted.has(existing)) await fs.rm(path.join(destination, existing), { recursive: true, force: true });
@@ -208,9 +208,6 @@ export function createResourcesPlugin({
     },
     async writeBundle() {
       await syncStaticResources({ sourceRoot, targetRoot, expectedId: id });
-      for (const name of ["README.md", "CHANGELOG.md", "LICENSE", "wiki"]) {
-        await copyTree(path.join(projectRoot, name), path.join(targetRoot, name));
-      }
       const lock = path.join(targetRoot, `${id}.lock`);
       if (mode === "production") await fs.rm(lock, { force: true });
       else await fs.writeFile(lock, "");
