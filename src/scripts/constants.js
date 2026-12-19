@@ -8,7 +8,7 @@ export const MODULE_ID = "foundryvtt-module-template";
 /** Display name used in application windows. */
 export const MODULE_TITLE = "Foundry VTT Module Template";
 /** Source version validated against the manifest. */
-export const MODULE_VERSION = "14.1.3";
+export const MODULE_VERSION = "14.1.4";
 /** Base path for resources served by this module. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
 
