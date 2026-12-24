@@ -138,7 +138,7 @@ jobs:
       - name: Prepare the isolated release package
         env:
           RELEASE_TAG: ${{ steps.request.outputs.tag }}
-        run: npm run release:prepare -- --tag "$RELEASE_TAG" --repository "$GITHUB_REPOSITORY"
+        run: npm run release:package -- --tag "$RELEASE_TAG" --repository "$GITHUB_REPOSITORY"
 
       - name: Verify release artifacts
         env:

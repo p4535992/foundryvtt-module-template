@@ -32,9 +32,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --test",
-    "check": "npm run lint && npm run format:check && npm run types:check && npm run docs:check && npm test && npm run build && node build/check-dist.js",
+    "check": "npm run lint && npm run format:check && npm run types:check && npm run docs:check && npm test && npm run build && npm run check:dist",
+    "check:dist": "node build/check-dist.js",
+    "check:workflows": "node --test tests/workflows.test.js",
     "verify:package": "node build/verify-package.js",
     "release:prepare": "node build/release.js",
+    "release:package": "node build/release.js",
     "link": "node build/link.js",
     "foundry": "node build/foundry.js",
     "pack": "node build/packs.js pack",
@@ -50,7 +53,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@foundryvtt/foundryvtt-cli": "3.0.5",
-    "@types/node": "24.12.0",
+    "@types/node": "24.19.4",
     "eslint": "10.15.0",
     "globals": "17.14.0",
     "lint-staged": "17.7.0",
@@ -58,7 +61,8 @@
     "sass": "1.99.0",
     "typedoc": "0.28.15",
     "typescript": "5.9.3",
-    "vite": "8.0.10"
+    "vite": "8.0.10",
+    "yaml": "2.9.1"
   },
   "lint-staged": {
     "*": "prettier --write --ignore-unknown"

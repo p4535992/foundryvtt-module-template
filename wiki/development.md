@@ -273,6 +273,8 @@ The bundled fallback and the optional full library have separate licenses. See [
 
 Use the [build modes](#build-modes) guide for watch and hot reload behavior. The [types and API documentation](#types-and-api-documentation) section covers `npm run types`, `npm run types:check` and `npm run docs`.
 
+Run `npm run check:workflows` to validate the local GitHub Actions files against `package.json` without contacting GitHub. The check also runs during `npm test`. After `npm run build`, use `npm run check:dist` to verify the local build. Use `npm run release:package -- --tag 14.1.1 --repository OWNER/REPO` to run the same packaging step as Create Release. Replace the sample version and repository with your own.
+
 | Command                                                           | Purpose                                                                 |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `npm run dev`                                                     | Create one development build with source maps.                          |

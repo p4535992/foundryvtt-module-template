@@ -4,6 +4,11 @@ Notable changes to this template are recorded here. Entries are curated by maint
 
 ## [Unreleased]
 
+### Added
+
+- Run `npm run check:workflows` to validate the local check and release workflows against the project scripts. These checks also run with `npm test`.
+- Use `npm run check:dist` after building and `npm run release:package` for the same packaging step used by Create Release. Existing `release:prepare` commands still work.
+
 ## [14.1.4] - 2026-12-19
 
 ### Fixed

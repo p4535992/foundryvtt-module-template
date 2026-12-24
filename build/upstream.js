@@ -12,6 +12,7 @@ import { PROJECT_ROOT, isMain } from "./config.js";
 
 const UPSTREAM_REPOSITORY = "p4535992/foundryvtt-module-template";
 const ALLOWED_FILES = new Set([
+  ".github/workflows/check.yml",
   ".github/workflows/release.yml",
   "LICENSE",
   "README.md",
@@ -54,6 +55,7 @@ const ALLOWED_FILES = new Set([
   "src/scripts/wrappers.js",
   "src/templates/module-settings.hbs",
   "tests/types/consumer.js",
+  "tests/workflows.test.js",
   "typedoc.json",
   "vite.config.js",
   "wiki/api.md",

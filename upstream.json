@@ -2,11 +2,15 @@
   "schemaVersion": 1,
   "repository": "p4535992/foundryvtt-module-template",
   "ref": "main",
-  "reviewedOn": "2026-12-18",
+  "reviewedOn": "2026-12-24",
   "files": [
     {
+      "path": ".github/workflows/check.yml",
+      "gitBlobSha": "fd14372c39b26a9421d139e5020a525710c8487c"
+    },
+    {
       "path": ".github/workflows/release.yml",
-      "gitBlobSha": "5ab7bbf8d7f9cbec587a262e9f7d42e9ee298771"
+      "gitBlobSha": "2632a6bb393a592902afab067c8654b9faf45edd"
     },
     {
       "path": "LICENSE",
@@ -14,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "gitBlobSha": "eaf00c861583df5e383550f33798033a0a41c502"
+      "gitBlobSha": "aee9d18d806ae4057277ede8d548d8fa5d82128b"
     },
     {
       "path": "build/build.js",
@@ -82,11 +86,11 @@
     },
     {
       "path": "package-lock.json",
-      "gitBlobSha": "65d621044e20c3b2c1aabaf85c116a50b1dafc84"
+      "gitBlobSha": "616fae1117145951018d753ebf87d7fe0c1d47eb"
     },
     {
       "path": "package.json",
-      "gitBlobSha": "78685f50edd5210bd204e9ceda099373fa41824f"
+      "gitBlobSha": "5378fac0a0b33db51a9826abfd9441d2796d54bf"
     },
     {
       "path": "src/lang/en.json",
@@ -173,6 +177,10 @@
       "gitBlobSha": "f4e244f49878862dde0f689e2bce10198650205b"
     },
     {
+      "path": "tests/workflows.test.js",
+      "gitBlobSha": "528ee5da904b0d03b2462034c4da73f0bce56948"
+    },
+    {
       "path": "typedoc.json",
       "gitBlobSha": "b277d499762f75c6d5e063ff43e98fd5828015e0"
     },
@@ -186,7 +194,7 @@
     },
     {
       "path": "wiki/development.md",
-      "gitBlobSha": "019d3abb57e5817019d175e3d5d332a3bce89b27"
+      "gitBlobSha": "35be08fbcf8adb97b35e8243d15e7e9f09f2d0ed"
     },
     {
       "path": "wiki/socketlib-migration.md",
