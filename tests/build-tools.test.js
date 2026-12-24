@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { EventEmitter } from "node:events";
+import { EventEmitter, once } from "node:events";
 import { cleanModuleDirectory, prepareModuleDirectory } from "../build/clean.js";
 import { createResourcesPlugin, runBuild, syncStaticResources, watchStaticResources } from "../build/build.js";
 import { PROJECT_ROOT, getModuleDirectory, readManifest } from "../build/config.js";
@@ -168,53 +168,55 @@ test("resource mirroring preserves Vite-generated assets in their separate names
   assert.equal(await exists(path.join(root, "dist/old-module/build")), false);
 });
 
-/**
- * Wait for an observable asynchronous condition.
- * @param {() => boolean | Promise<boolean>} check
- */
-async function waitUntil(check) {
-  const deadline = Date.now() + 4000;
-  while (!(await check())) {
-    if (Date.now() > deadline) throw new Error("Timed out waiting for a file watcher update.");
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  }
-}
-
 test("watcher copies newly created resources and removes deleted resources", async (t) => {
   const root = await fixture(t);
   const sourceRoot = path.join(root, "src");
   const targetRoot = await prepareModuleDirectory({ projectRoot: root });
   await syncStaticResources({ sourceRoot, targetRoot, expectedId: "old-module" });
+  const events = new EventEmitter();
   const errors = [];
   const close = watchStaticResources({
     sourceRoot,
     targetRoot,
     expectedId: "old-module",
     debounce: 10,
-    onError: (error) => errors.push(error),
+    onChange() {
+      events.emit("settled");
+    },
+    onError(error) {
+      errors.push(error);
+      events.emit("settled");
+    },
   });
-  t.after(close);
-  const file = path.join(sourceRoot, "templates/fresh.hbs");
-  const copied = path.join(targetRoot, "templates/fresh.hbs");
-  await write(file, "First");
-  await waitUntil(() => exists(copied));
-  await write(file, "Second");
-  await waitUntil(async () => (await fs.readFile(copied, "utf8")) === "Second");
-  await fs.rm(file);
-  await waitUntil(async () => !(await exists(copied)));
-  const language = path.join(sourceRoot, "lang/it.json");
-  const copiedLanguage = path.join(targetRoot, "lang/it.json");
-  await write(language, JSON.stringify({ "old-module": { title: "First translation" } }));
-  await waitUntil(() => exists(copiedLanguage));
-  assert.deepEqual(JSON.parse(await fs.readFile(copiedLanguage, "utf8")), {
-    "old-module": { title: "First translation" },
-  });
-  await write(language, JSON.stringify({ "old-module": { title: "Updated translation" } }));
-  await waitUntil(
-    async () => JSON.parse(await fs.readFile(copiedLanguage, "utf8"))["old-module"].title === "Updated translation",
-  );
-  await fs.rm(language);
-  await waitUntil(async () => !(await exists(copiedLanguage)));
+
+  async function sync(change) {
+    const settled = once(events, "settled", { signal: AbortSignal.timeout(4000) });
+    await Promise.all([settled, change()]);
+    assert.deepEqual(errors, []);
+  }
+
+  try {
+    const file = path.join(sourceRoot, "templates/fresh.hbs");
+    const copied = path.join(targetRoot, "templates/fresh.hbs");
+    await sync(() => write(file, "First"));
+    assert.equal(await fs.readFile(copied, "utf8"), "First");
+    await sync(() => write(file, "Second"));
+    assert.equal(await fs.readFile(copied, "utf8"), "Second");
+    await sync(() => fs.rm(file));
+    assert.equal(await exists(copied), false);
+
+    const language = path.join(sourceRoot, "lang/it.json");
+    const copiedLanguage = path.join(targetRoot, "lang/it.json");
+    for (const title of ["First translation", "Updated translation"]) {
+      const translation = { "old-module": { title } };
+      await sync(() => write(language, JSON.stringify(translation)));
+      assert.deepEqual(JSON.parse(await fs.readFile(copiedLanguage, "utf8")), translation);
+    }
+    await sync(() => fs.rm(language));
+    assert.equal(await exists(copiedLanguage), false);
+  } finally {
+    await close();
+  }
   assert.deepEqual(errors, []);
 });
 
@@ -297,21 +299,24 @@ test("build and hot mode serve the exact source translation bytes", async (t) =>
       },
     },
   });
-  t.after(() => plugin.closeWatcher());
-  let served;
-  await middleware(
-    { url: "/modules/copied-module/lang/en.json" },
-    {
-      setHeader() {},
-      end(bytes) {
-        served = bytes;
+  try {
+    let served;
+    await middleware(
+      { url: "/modules/copied-module/lang/en.json" },
+      {
+        setHeader() {},
+        end(bytes) {
+          served = bytes;
+        },
       },
-    },
-    (error) => {
-      throw error ?? new Error("Language request fell through the module middleware.");
-    },
-  );
-  assert.deepEqual(served, builtLanguage);
+      (error) => {
+        throw error ?? new Error("Language request fell through the module middleware.");
+      },
+    );
+    assert.deepEqual(served, builtLanguage);
+  } finally {
+    await plugin.closeWatcher();
+  }
   assert.deepEqual(errors, []);
 });
 
